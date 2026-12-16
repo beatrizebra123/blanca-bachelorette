@@ -22,6 +22,10 @@
   let data;
   try { data = JSON.parse(localStorage.getItem(STORE)) || null; } catch (e) { data = null; }
   if (!data) data = JSON.parse(JSON.stringify(window.DATA));
+  // Si algo guardado es de una versión anterior, completa lo que falte con los datos publicados.
+  Object.keys(window.DATA).forEach((k) => { if (data[k] === undefined || data[k] === null) data[k] = JSON.parse(JSON.stringify(window.DATA[k])); });
+  ["housing", "activities", "options", "flights", "transport", "merch"].forEach((k) => { if (!Array.isArray(data[k])) data[k] = []; });
+  if (!data.settings) data.settings = {};
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {} };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

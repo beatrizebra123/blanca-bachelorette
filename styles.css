@@ -193,4 +193,8 @@ dialog::backdrop { background: rgba(60, 10, 15, .5); }
   .calendar { grid-template-columns: 1fr; }
   .polaroid.mini img { height: 70px; }
   .sec-head { min-height: 110px; }
+  .countdown { gap: .9rem; }
+  .countdown small { letter-spacing: .1em; font-size: .58rem; }
+  .hero-small { top: auto; bottom: 1rem; right: 0; left: 0; text-align: center; }
+  .hero-script { bottom: 1.4rem; }
 }
