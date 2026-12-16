@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <nav class="nav">
@@ -18,31 +18,30 @@
     <a href="#travel">Travel</a>
   </nav>
 
-  <!-- ============ HERO ============ -->
-  <header id="home" class="pink hero">
-    <figure class="polaroid p1"><img src="assets/sunglasses.jpg" alt=""></figure>
-    <figure class="polaroid p2"><img src="assets/dress.jpg" alt=""></figure>
-    <div class="hero-text">
-      <h1 class="display">Blanca's<br>Bachelorette</h1>
-      <p class="hero-date">27 – 30 May 2027</p>
+  <!-- ============ HOME (landing) ============ -->
+  <section id="home" class="tab">
+    <header class="pink hero">
+      <div class="hero-text">
+        <h1 class="display">Blanca's<br>Bachelorette</h1>
+        <p class="hero-date">27 – 30 May 2027</p>
+      </div>
+    </header>
+    <div class="checks"></div>
+    <div class="maroon countdown-wrap">
+      <div class="countdown">
+        <div><span id="cd-days">0</span><small>days</small></div>
+        <div><span id="cd-hours">0</span><small>hours</small></div>
+        <div><span id="cd-mins">0</span><small>minutes</small></div>
+        <div><span id="cd-secs">0</span><small>seconds</small></div>
+      </div>
     </div>
-    <figure class="polaroid p3"><img src="assets/green-dress.jpg" alt=""></figure>
-    <figure class="polaroid p4"><img src="assets/baby-car.jpg" alt=""></figure>
-  </header>
-  <div class="checks"></div>
-
-  <!-- ============ COUNTDOWN ============ -->
-  <div class="maroon countdown-wrap">
-    <div class="countdown">
-      <div><span id="cd-days">0</span><small>days</small></div>
-      <div><span id="cd-hours">0</span><small>hours</small></div>
-      <div><span id="cd-mins">0</span><small>minutes</small></div>
-      <div><span id="cd-secs">0</span><small>seconds</small></div>
+    <div class="section">
+      <div class="summary-grid" id="summaries"></div>
     </div>
-  </div>
+  </section>
 
   <!-- ============ SCHEDULE ============ -->
-  <section id="schedule" class="block">
+  <section id="schedule" class="tab">
     <div class="pink sec-head">
       <h2 class="display">Schedule</h2>
       <figure class="polaroid mini tilt-r"><img src="assets/masquerade.jpg" alt=""></figure>
@@ -55,7 +54,7 @@
   </section>
 
   <!-- ============ HOUSING ============ -->
-  <section id="housing" class="block">
+  <section id="housing" class="tab">
     <div class="pink sec-head">
       <h2 class="display">Housing</h2>
       <figure class="polaroid mini tilt-l">
@@ -72,7 +71,7 @@
   </section>
 
   <!-- ============ ACTIVITIES & GAMES (VOTING) ============ -->
-  <section id="activities" class="block">
+  <section id="activities" class="tab">
     <div class="pink sec-head">
       <h2 class="display">Activities &amp; games</h2>
       <figure class="polaroid mini tilt-r"><img src="assets/selfie.jpg" alt=""></figure>
@@ -95,7 +94,7 @@
   </section>
 
   <!-- ============ TRAVEL ============ -->
-  <section id="travel" class="block">
+  <section id="travel" class="tab">
     <div class="pink sec-head">
       <h2 class="display">Travel</h2>
       <figure class="polaroid mini tilt-l"><img src="assets/green-dress.jpg" alt=""></figure>

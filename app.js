@@ -193,6 +193,7 @@
             ${actions("merch", m)}
           </div>`).join("") : ""}`;
     });
+    renderSummaries();
     document.getElementById("vote-status").textContent = votesOk ? "" : "No se pueden cargar los votos ahora mismo. Reintentando…";
   }
 
@@ -279,7 +280,7 @@
   }
 
   function render() {
-    renderBindings(); renderHousing(); renderCalendar(); renderZoneFilter(); renderVoter(); renderVotes(); renderTravel();
+    renderBindings(); renderHousing(); renderCalendar(); renderZoneFilter(); renderVoter(); renderVotes(); renderTravel(); renderSummaries();
   }
 
   // ---------- events ----------
@@ -332,14 +333,41 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 
-  // ---------- nav: highlight the section on screen ----------
+  // ---------- pages ----------
   function showTab() {
-    const ids = ["home", "schedule", "housing", "activities", "travel"];
-    let current = "home";
-    ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 120) current = id; });
-    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+    const id = (location.hash || "#home").slice(1);
+    const target = document.querySelector(`section.tab#${CSS.escape(id)}`) ? id : "home";
+    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.id === target));
+    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + target));
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
-  window.addEventListener("scroll", showTab, { passive: true });
+  window.addEventListener("hashchange", showTab);
+
+  // ---------- landing summaries ----------
+  function renderSummaries() {
+    const el = document.getElementById("summaries");
+    if (!el) return;
+    const confirmed = data.activities.filter((a) => a.chosen).length;
+    const chosenHouse = data.housing.find((h) => h.chosen);
+    const voterCount = new Set(votes.map((v) => v.voter)).size;
+    const counts = {};
+    votes.forEach((v) => { counts[v.option_id] = (counts[v.option_id] || 0) + 1; });
+    const topId = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+    const top = topId && data.options.find((o) => o.id === topId);
+    const arrivals = data.flights.filter((f) => f.direction === "Llegada").length;
+    const tiles = [
+      ["schedule", "Schedule", `Jueves 27 a domingo 30 de mayo. ${data.activities.length} planes en el horario, ${confirmed} confirmados.`],
+      ["housing", "Housing", chosenHouse ? `Elegido: ${chosenHouse.name}.` : `${data.housing.length} opciones en standby: ${data.housing.map((h) => h.name.split(":")[0]).join(", ")}.`],
+      ["activities", "Activities & games", `${data.options.length} opciones para votar entre planes, juegos, restaurantes y bares. ${voterCount ? `${voterCount} ${voterCount === 1 ? "persona ha" : "personas han"} votado${top ? `; va ganando ${top.title}` : ""}.` : "Aún nadie ha votado."}`],
+      ["travel", "Travel", `${data.flights.length} vuelos apuntados (${arrivals} llegadas). Transporte: ${data.transport.map((t) => t.title).join(", ")}.`],
+    ];
+    el.innerHTML = tiles.map(([id, title, text]) => `
+      <a class="summary-card" href="#${id}">
+        <h2 class="display">${esc(title)}</h2>
+        <p>${esc(text)}</p>
+        <span class="go">Ver →</span>
+      </a>`).join("");
+  }
 
   // ---------- countdown ----------
   function tick() {
