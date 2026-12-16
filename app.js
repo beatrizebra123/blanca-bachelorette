@@ -163,7 +163,7 @@
       const totalVoters = new Set(votes.filter((v) => data.options.some((o) => o.id === v.option_id && o.cat === cat.id)).map((v) => v.voter)).size;
       document.getElementById("vote-" + cat.id).innerHTML = `
         <div class="vote-head">
-          <h2 class="display md">${cat.title}</h2>
+          <h3 class="display">${cat.title}</h3>
           <span>${totalVoters} ${totalVoters === 1 ? "persona ha votado" : "personas han votado"}</span>
         </div>
         <div class="edit-bar"><button class="btn sm" data-add-opt="${cat.id}">+ Añadir opción</button></div>
@@ -205,8 +205,8 @@
     const n = Number(data.settings.groupSize) || 1;
     const chosen = data.housing.find((h) => h.chosen);
     document.getElementById("housing-chosen").innerHTML = chosen
-      ? `<p class="meta" style="margin-bottom:1.2rem">Elegido: ${esc(chosen.name)}</p>`
-      : `<p class="meta" style="margin-bottom:1.2rem">Aún sin decidir: ${data.housing.length} opciones en standby</p>`;
+      ? `<p class="status-line">Elegido: ${esc(chosen.name)}</p>`
+      : `<p class="status-line">Aún sin decidir: ${data.housing.length} opciones en standby</p>`;
     document.getElementById("housing-list").innerHTML = data.housing.map((h, i) => {
       const ideas = data.options.filter((o) => o.area === h.id).length;
       return `
@@ -221,8 +221,10 @@
             ? `<div class="price">${gbp(h.priceTotal)} <small>total, ${gbp(h.priceTotal / n)} por persona</small></div>`
             : `<div class="price">Precio <small>por confirmar</small></div>`}
           <p>${esc(h.notes)}</p>
-          ${linkHtml(h.link)}
-          ${ideas ? `<a class="link" href="#activities" data-zone-link="${h.id}">${ideas} planes, restaurantes y bares por la zona →</a>` : ""}
+          <div class="card-links">
+            ${linkHtml(h.link)}
+            ${ideas ? `<a class="link" href="#activities" data-zone-link="${h.id}">${ideas} planes, restaurantes y bares por la zona →</a>` : ""}
+          </div>
           ${actions("housing", h, `<button class="btn sm" data-choose="housing" data-id="${h.id}">${h.chosen ? "Quitar elección" : "Elegir esta"}</button>`)}
         </div>
       </article>`;
@@ -330,17 +332,14 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 
-  // ---------- tabs ----------
+  // ---------- nav: highlight the section on screen ----------
   function showTab() {
-    const id = (location.hash || "#home").slice(1);
-    const el = document.getElementById(id);
-    const tab = el ? el.closest(".tab") : null;
-    const target = tab ? tab.id : "home";
-    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.id === target));
-    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.tab === target));
-    if (el && el !== tab) el.scrollIntoView(); else window.scrollTo({ top: 0 });
+    const ids = ["home", "schedule", "housing", "activities", "travel"];
+    let current = "home";
+    ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 120) current = id; });
+    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
   }
-  window.addEventListener("hashchange", showTab);
+  window.addEventListener("scroll", showTab, { passive: true });
 
   // ---------- countdown ----------
   function tick() {
