@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blanca's Bachelorette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="#home" class="nav-brand">B · 27–30 MAY</a>
+    <div class="nav-links">
+      <a href="#home" data-tab="home">Home</a>
+      <a href="#housing" data-tab="housing">Housing</a>
+      <a href="#activities" data-tab="activities">Activities</a>
+      <a href="#travel" data-tab="travel">Travel</a>
+      <a href="#games" data-tab="games">Games</a>
+    </div>
+  </nav>
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="tab">
+    <header class="hero">
+      <img src="assets/sunglasses.jpg" alt="Blanca" class="hero-img">
+      <div class="hero-shade"></div>
+      <h1 class="hero-title">Last<br>fiesta<br>before<br>the vows</h1>
+      <div class="hero-side">
+        <p class="eyebrow">A bachelorette<br>weekend for<br><span data-bind="bride"></span></p>
+        <p class="hero-date">27 – 30<br>May 2027</p>
+      </div>
+    </header>
+
+    <div class="note">
+      <div class="note-text">
+        <h2 class="serif red">A note from<br>the bride</h2>
+        <div class="body-text" data-bind="note"></div>
+      </div>
+      <div class="note-photo">
+        <p class="script">Os quiero más de lo que puedo decir.<br>Que sea uno bueno.<br>Love, <span data-bind="bride"></span></p>
+        <img src="assets/ring.jpg" alt="Blanca y el anillo">
+      </div>
+    </div>
+
+    <div class="countdown-band">
+      <img src="assets/dress.jpg" alt="" class="band-img">
+      <div class="countdown-card">
+        <h2 class="serif blue"><span data-bind="destination"></span><br>27 – 30 May 2027</h2>
+        <div class="countdown">
+          <div><span id="cd-days">0</span><small>days</small></div><b>:</b>
+          <div><span id="cd-hours">0</span><small>hours</small></div><b>:</b>
+          <div><span id="cd-mins">0</span><small>minutes</small></div><b>:</b>
+          <div><span id="cd-secs" class="red">0</span><small>seconds</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-pad">
+      <h2 class="serif blue center">The weekend</h2>
+      <div class="home-links">
+        <a href="#housing"><span class="num">01</span>Housing</a>
+        <a href="#activities"><span class="num">02</span>Activities</a>
+        <a href="#travel"><span class="num">03</span>Travel</a>
+        <a href="#games"><span class="num">04</span>Games</a>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <img src="assets/baby-car.jpg" alt=""><img src="assets/green-dress.jpg" alt="">
+      <img src="assets/masquerade.jpg" alt=""><img src="assets/selfie.jpg" alt="">
+    </div>
+  </section>
+
+  <!-- ============ HOUSING ============ -->
+  <section id="housing" class="tab">
+    <div class="page-head" style="--img:url('assets/green-dress.jpg')">
+      <h1 class="big-title">Housing</h1>
+      <p class="eyebrow light">Las opciones · votamos y elegimos una</p>
+    </div>
+    <div class="section-pad">
+      <div id="housing-chosen"></div>
+      <div class="edit-bar"><button class="btn" data-add="housing">+ Añadir alojamiento</button></div>
+      <div id="housing-list" class="cards"></div>
+    </div>
+  </section>
+
+  <!-- ============ ACTIVITIES ============ -->
+  <section id="activities" class="tab">
+    <div class="page-head" style="--img:url('assets/masquerade.jpg')">
+      <h1 class="big-title">Activities</h1>
+      <p class="eyebrow light">Jueves 27 → Domingo 30 de mayo</p>
+    </div>
+    <div class="section-pad">
+      <div id="activities-summary" class="summary"></div>
+      <div class="edit-bar"><button class="btn" data-add="activities">+ Añadir actividad</button></div>
+      <div id="calendar" class="calendar"></div>
+      <p class="hint">★ = plan elegido. Las demás son opciones. Precios por persona.</p>
+
+      <h2 class="serif red mt" id="ideas-zona">Ideas por zona</h2>
+      <p class="hint" style="margin-top:-.4rem">Qué se puede hacer cerca de cada alojamiento, con precios orientativos sacados de las webs de cada sitio (diciembre 2026). Confirmad antes de reservar. En modo Editar, «→ Calendario» pasa la idea a un día.</p>
+      <div id="ideas" class="ideas"></div>
+    </div>
+  </section>
+
+  <!-- ============ TRAVEL ============ -->
+  <section id="travel" class="tab">
+    <div class="page-head" style="--img:url('assets/selfie.jpg')">
+      <h1 class="big-title">Travel</h1>
+      <p class="eyebrow light">Vuelos, llegadas y cómo movernos</p>
+    </div>
+    <div class="section-pad">
+      <h2 class="serif red">Flights</h2>
+      <div class="edit-bar"><button class="btn" data-add="flights">+ Añadir vuelo</button></div>
+      <div id="flights"></div>
+
+      <h2 class="serif red mt">Getting around</h2>
+      <div class="edit-bar"><button class="btn" data-add="transport">+ Añadir transporte</button></div>
+      <div id="transport" class="cards"></div>
+    </div>
+  </section>
+
+  <!-- ============ GAMES ============ -->
+  <section id="games" class="tab">
+    <div class="page-head" style="--img:url('assets/baby-potty.jpg')">
+      <h1 class="big-title">Games</h1>
+      <p class="eyebrow light">Juegos, retos y merch</p>
+    </div>
+    <div class="section-pad">
+      <h2 class="serif red">The games</h2>
+      <div class="edit-bar"><button class="btn" data-add="games">+ Añadir juego</button></div>
+      <div id="games-list" class="cards"></div>
+
+      <h2 class="serif red mt">T-shirts &amp; merch</h2>
+      <div class="edit-bar"><button class="btn" data-add="merch">+ Añadir merch</button></div>
+      <div id="merch-list" class="cards"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="script">Love, the girls</p>
+    <div class="footer-tools">
+      <button id="toggle-edit" class="btn ghost">✎ Editar</button>
+      <span class="edit-only">
+        <button class="btn ghost" id="edit-settings">Ajustes</button>
+        <button class="btn" id="export">Descargar data.js</button>
+        <button class="btn ghost" id="reset">Descartar cambios</button>
+      </span>
+    </div>
+    <p class="edit-only tiny">Los cambios se guardan en este navegador. Para que los vea todo el grupo: «Descargar data.js» y súbelo a GitHub sustituyendo el anterior.</p>
+  </footer>
+
+  <dialog id="dialog">
+    <form method="dialog" id="dialog-form">
+      <h3 class="serif red" id="dialog-title"></h3>
+      <div id="dialog-fields"></div>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn ghost" formnovalidate>Cancelar</button>
+        <button value="ok" class="btn">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
