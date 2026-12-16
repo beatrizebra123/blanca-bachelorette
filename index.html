@@ -6,158 +6,175 @@
   <title>Blanca's Bachelorette</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <nav class="nav">
-    <a href="#home" class="nav-brand">B · 27–30 MAY</a>
-    <div class="nav-links">
-      <a href="#home" data-tab="home">Home</a>
-      <a href="#housing" data-tab="housing">Housing</a>
-      <a href="#activities" data-tab="activities">Activities</a>
-      <a href="#travel" data-tab="travel">Travel</a>
-      <a href="#games" data-tab="games">Games</a>
-    </div>
+    <a href="#home" data-tab="home">Home</a>
+    <a href="#housing" data-tab="housing">Housing</a>
+    <a href="#activities" data-tab="activities">Activities</a>
+    <a href="#travel" data-tab="travel">Travel</a>
   </nav>
 
   <!-- ============ HOME ============ -->
   <section id="home" class="tab">
-    <header class="hero">
-      <img src="assets/sunglasses.jpg" alt="Blanca" class="hero-img">
-      <div class="hero-shade"></div>
-      <h1 class="hero-title">Last<br>fiesta<br>before<br>the vows</h1>
-      <div class="hero-side">
-        <p class="eyebrow">A bachelorette<br>weekend for<br><span data-bind="bride"></span></p>
-        <p class="hero-date">27 – 30<br>May 2027</p>
+    <header class="disco hero">
+      <figure class="polaroid p1"><img src="assets/sunglasses.jpg" alt=""></figure>
+      <figure class="polaroid p2"><img src="assets/dress.jpg" alt=""></figure>
+      <div class="hero-text">
+        <p class="kicker">A bachelorette weekend for <span data-bind="bride"></span></p>
+        <h1 class="display">Last fiesta<br>before the vows</h1>
+        <p class="hero-date">27 – 30 May 2027</p>
       </div>
+      <figure class="polaroid p3"><img src="assets/green-dress.jpg" alt=""></figure>
+      <figure class="polaroid p4"><img src="assets/baby-car.jpg" alt=""></figure>
     </header>
+    <div class="checks"></div>
 
-    <div class="note">
-      <div class="note-text">
-        <h2 class="serif red">A note from<br>the bride</h2>
+    <div class="maroon note">
+      <p class="kicker pink">A note from the bride</p>
+      <h2 class="display md">Where the moments are big and the memories last longer than your setting spray</h2>
+      <div class="note-grid">
         <div class="body-text" data-bind="note"></div>
+        <figure class="polaroid tilt-r"><img src="assets/ring.jpg" alt="Blanca y el anillo"></figure>
       </div>
-      <div class="note-photo">
-        <p class="script">Os quiero más de lo que puedo decir.<br>Que sea uno bueno.<br>Love, <span data-bind="bride"></span></p>
-        <img src="assets/ring.jpg" alt="Blanca y el anillo">
-      </div>
+      <a href="#activities" class="btn">Ver los planes</a>
     </div>
 
-    <div class="countdown-band">
-      <img src="assets/dress.jpg" alt="" class="band-img">
-      <div class="countdown-card">
-        <h2 class="serif blue"><span data-bind="destination"></span><br>27 – 30 May 2027</h2>
+    <div class="disco countdown-wrap">
+      <div class="white-card countdown-card">
+        <p class="kicker">See you in</p>
+        <h2 class="display md maroon-text"><span data-bind="destination"></span></h2>
         <div class="countdown">
-          <div><span id="cd-days">0</span><small>days</small></div><b>:</b>
-          <div><span id="cd-hours">0</span><small>hours</small></div><b>:</b>
-          <div><span id="cd-mins">0</span><small>minutes</small></div><b>:</b>
-          <div><span id="cd-secs" class="red">0</span><small>seconds</small></div>
+          <div><span id="cd-days">0</span><small>days</small></div>
+          <div><span id="cd-hours">0</span><small>hours</small></div>
+          <div><span id="cd-mins">0</span><small>minutes</small></div>
+          <div><span id="cd-secs">0</span><small>seconds</small></div>
         </div>
       </div>
     </div>
 
-    <div class="section-pad">
-      <h2 class="serif blue center">The weekend</h2>
+    <div class="gradient-band">
+      <h2 class="display md maroon-text">All the plans in one place</h2>
       <div class="home-links">
-        <a href="#housing"><span class="num">01</span>Housing</a>
-        <a href="#activities"><span class="num">02</span>Activities</a>
-        <a href="#travel"><span class="num">03</span>Travel</a>
-        <a href="#games"><span class="num">04</span>Games</a>
+        <a href="#housing" class="pill">Housing</a>
+        <a href="#activities" class="pill">Activities &amp; games</a>
+        <a href="#travel" class="pill">Travel</a>
       </div>
     </div>
 
-    <div class="gallery">
-      <img src="assets/baby-car.jpg" alt=""><img src="assets/green-dress.jpg" alt="">
-      <img src="assets/masquerade.jpg" alt=""><img src="assets/selfie.jpg" alt="">
+    <div class="section">
+      <div class="masonry">
+        <img src="assets/masquerade.jpg" alt=""><img src="assets/selfie.jpg" alt="">
+        <img src="assets/baby-potty.jpg" alt=""><img src="assets/restaurant.jpg" alt="">
+        <img src="assets/green-dress.jpg" alt=""><img src="assets/sunglasses.jpg" alt="">
+      </div>
     </div>
   </section>
 
   <!-- ============ HOUSING ============ -->
   <section id="housing" class="tab">
-    <div class="page-head" style="--img:url('assets/green-dress.jpg')">
-      <h1 class="big-title">Housing</h1>
-      <p class="eyebrow light">Las opciones · votamos y elegimos una</p>
-    </div>
-    <div class="section-pad">
+    <header class="disco page-head">
+      <div>
+        <p class="kicker">Las opciones que tenemos</p>
+        <h1 class="display">Housing</h1>
+        <p class="sub">Votamos y elegimos una</p>
+      </div>
+      <figure class="polaroid big tilt-r">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg/1280px-View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg" alt="Aldourie Castle">
+        <figcaption>Aldourie Castle</figcaption>
+      </figure>
+    </header>
+    <div class="checks"></div>
+    <div class="section">
       <div id="housing-chosen"></div>
       <div class="edit-bar"><button class="btn" data-add="housing">+ Añadir alojamiento</button></div>
       <div id="housing-list" class="cards"></div>
+      <p class="credit">Foto de Aldourie Castle: geograph.org.uk vía Wikimedia Commons (CC BY-SA 2.0).</p>
     </div>
   </section>
 
   <!-- ============ ACTIVITIES ============ -->
   <section id="activities" class="tab">
-    <div class="page-head" style="--img:url('assets/masquerade.jpg')">
-      <h1 class="big-title">Activities</h1>
-      <p class="eyebrow light">Jueves 27 → Domingo 30 de mayo</p>
-    </div>
-    <div class="section-pad">
-      <div id="activities-summary" class="summary"></div>
-      <div class="edit-bar"><button class="btn" data-add="activities">+ Añadir actividad</button></div>
-      <div id="calendar" class="calendar"></div>
-      <p class="hint">★ = plan elegido. Las demás son opciones. Precios por persona.</p>
+    <header class="disco page-head">
+      <div>
+        <p class="kicker">Jueves 27 a domingo 30 de mayo</p>
+        <h1 class="display">Activities<br>&amp; games</h1>
+        <p class="sub">El horario y las votaciones</p>
+      </div>
+      <figure class="polaroid big tilt-l"><img src="assets/masquerade.jpg" alt=""></figure>
+    </header>
+    <div class="checks"></div>
 
-      <h2 class="serif red mt" id="ideas-zona">Ideas por zona</h2>
-      <p class="hint" style="margin-top:-.4rem">Qué se puede hacer cerca de cada alojamiento, con precios orientativos sacados de las webs de cada sitio (diciembre 2026). Confirmad antes de reservar. En modo Editar, «→ Calendario» pasa la idea a un día.</p>
-      <div id="ideas" class="ideas"></div>
+    <div class="section">
+      <h2 class="display md maroon-text center">The schedule</h2>
+      <div class="edit-bar center-bar"><button class="btn" data-add="activities">+ Añadir al horario</button></div>
+      <div id="calendar" class="calendar"></div>
+    </div>
+
+    <div class="maroon vote-intro">
+      <p class="kicker pink">Vota</p>
+      <h2 class="display md">Elige tus favoritos</h2>
+      <p class="body-text center">Dale al corazón en lo que más te apetezca. Todas vemos cómo va la votación en directo.</p>
+      <div class="voter-line">
+        <span id="voter-name"></span>
+        <button class="btn ghost-light sm" id="change-voter">Cambiar nombre</button>
+      </div>
+      <div class="zone-filter" id="zone-filter"></div>
+    </div>
+
+    <div class="section vote-sections">
+      <div class="vote-block" id="vote-planes"></div>
+      <div class="vote-block" id="vote-juegos"></div>
+      <div class="vote-block" id="vote-restaurantes"></div>
+      <div class="vote-block" id="vote-bares"></div>
+      <p class="credit" id="vote-status"></p>
     </div>
   </section>
 
   <!-- ============ TRAVEL ============ -->
   <section id="travel" class="tab">
-    <div class="page-head" style="--img:url('assets/selfie.jpg')">
-      <h1 class="big-title">Travel</h1>
-      <p class="eyebrow light">Vuelos, llegadas y cómo movernos</p>
-    </div>
-    <div class="section-pad">
-      <h2 class="serif red">Flights</h2>
+    <header class="disco page-head">
+      <div>
+        <p class="kicker">Vuelos y transporte</p>
+        <h1 class="display">Travel</h1>
+        <p class="sub">Quién llega cuándo y cómo nos movemos</p>
+      </div>
+      <figure class="polaroid big tilt-r"><img src="assets/selfie.jpg" alt=""></figure>
+    </header>
+    <div class="checks"></div>
+    <div class="section">
+      <h2 class="display md maroon-text">Flights</h2>
       <div class="edit-bar"><button class="btn" data-add="flights">+ Añadir vuelo</button></div>
       <div id="flights"></div>
 
-      <h2 class="serif red mt">Getting around</h2>
+      <h2 class="display md maroon-text mt">Getting around</h2>
       <div class="edit-bar"><button class="btn" data-add="transport">+ Añadir transporte</button></div>
       <div id="transport" class="cards"></div>
     </div>
   </section>
 
-  <!-- ============ GAMES ============ -->
-  <section id="games" class="tab">
-    <div class="page-head" style="--img:url('assets/baby-potty.jpg')">
-      <h1 class="big-title">Games</h1>
-      <p class="eyebrow light">Juegos, retos y merch</p>
-    </div>
-    <div class="section-pad">
-      <h2 class="serif red">The games</h2>
-      <div class="edit-bar"><button class="btn" data-add="games">+ Añadir juego</button></div>
-      <div id="games-list" class="cards"></div>
-
-      <h2 class="serif red mt">T-shirts &amp; merch</h2>
-      <div class="edit-bar"><button class="btn" data-add="merch">+ Añadir merch</button></div>
-      <div id="merch-list" class="cards"></div>
-    </div>
-  </section>
-
   <footer class="footer">
-    <p class="script">Love, the girls</p>
+    <div class="checks"></div>
     <div class="footer-tools">
-      <button id="toggle-edit" class="btn ghost">✎ Editar</button>
+      <button id="toggle-edit" class="btn ghost-light sm">✎ Editar</button>
       <span class="edit-only">
-        <button class="btn ghost" id="edit-settings">Ajustes</button>
-        <button class="btn" id="export">Descargar data.js</button>
-        <button class="btn ghost" id="reset">Descartar cambios</button>
+        <button class="btn ghost-light sm" id="edit-settings">Ajustes</button>
+        <button class="btn sm" id="export">Descargar data.js</button>
+        <button class="btn ghost-light sm" id="reset">Descartar cambios</button>
       </span>
     </div>
-    <p class="edit-only tiny">Los cambios se guardan en este navegador. Para que los vea todo el grupo: «Descargar data.js» y súbelo a GitHub sustituyendo el anterior.</p>
+    <p class="edit-only tiny">Los cambios se guardan en este navegador. Para que los vea todo el grupo: «Descargar data.js» y súbelo a GitHub sustituyendo el anterior. Los votos no hace falta: se guardan solos.</p>
   </footer>
 
   <dialog id="dialog">
     <form method="dialog" id="dialog-form">
-      <h3 class="serif red" id="dialog-title"></h3>
+      <h3 class="display sm maroon-text" id="dialog-title"></h3>
       <div id="dialog-fields"></div>
       <div class="dialog-actions">
-        <button value="cancel" class="btn ghost" formnovalidate>Cancelar</button>
-        <button value="ok" class="btn">Guardar</button>
+        <button value="cancel" class="btn ghost sm" formnovalidate>Cancelar</button>
+        <button value="ok" class="btn sm">Guardar</button>
       </div>
     </form>
   </dialog>
