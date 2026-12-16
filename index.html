@@ -6,13 +6,12 @@
   <title>Blanca's Bachelorette</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <nav class="nav">
     <a href="#home">Home</a>
-    <a href="#schedule">Schedule</a>
     <a href="#housing">Housing</a>
     <a href="#activities">Activities</a>
     <a href="#travel">Travel</a>
@@ -20,48 +19,43 @@
 
   <!-- ============ HOME (landing) ============ -->
   <section id="home" class="tab">
-    <header class="pink hero">
-      <div class="hero-text">
-        <h1 class="display">Blanca's<br>Bachelorette</h1>
-        <p class="hero-date">27 – 30 May 2027</p>
+    <header class="hero">
+      <div class="hero-photos">
+        <img src="assets/dress.jpg" alt="" class="hp1">
+        <img src="assets/sunglasses.jpg" alt="" class="hp2">
       </div>
+      <p class="hero-small">27 – 30 May 2027</p>
+      <h1 class="hero-script">Blanca's Bach</h1>
     </header>
-    <div class="checks"></div>
-    <div class="maroon countdown-wrap">
+
+    <div class="cream-block">
+      <h2 class="serif-title center">The <span class="script">countdown</span></h2>
       <div class="countdown">
         <div><span id="cd-days">0</span><small>days</small></div>
         <div><span id="cd-hours">0</span><small>hours</small></div>
         <div><span id="cd-mins">0</span><small>minutes</small></div>
         <div><span id="cd-secs">0</span><small>seconds</small></div>
       </div>
-    </div>
-    <div class="section">
-      <div class="summary-grid" id="summaries"></div>
-    </div>
-  </section>
 
-  <!-- ============ SCHEDULE ============ -->
-  <section id="schedule" class="tab">
-    <div class="pink sec-head">
-      <h2 class="display">Schedule</h2>
-      <figure class="polaroid mini tilt-r"><img src="assets/masquerade.jpg" alt=""></figure>
-    </div>
-    <div class="checks"></div>
-    <div class="section">
-      <div class="edit-bar"><button class="btn" data-add="activities">+ Añadir al horario</button></div>
+      <h2 class="serif-title center mt">The <span class="script">schedule</span></h2>
+      <div class="edit-bar center-bar"><button class="btn" data-add="activities">+ Añadir al horario</button></div>
       <div id="calendar" class="calendar"></div>
+    </div>
+
+    <div class="red-block">
+      <h2 class="serif-title light center">Everything <span class="script">else</span></h2>
+      <div class="summary-grid" id="summaries"></div>
     </div>
   </section>
 
   <!-- ============ HOUSING ============ -->
   <section id="housing" class="tab">
-    <div class="pink sec-head">
-      <h2 class="display">Housing</h2>
+    <div class="sec-head">
+      <h2 class="serif-title light">The <span class="script">housing</span></h2>
       <figure class="polaroid mini tilt-l">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg/1280px-View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg" alt="Aldourie Castle">
       </figure>
     </div>
-    <div class="checks"></div>
     <div class="section">
       <div id="housing-chosen"></div>
       <div class="edit-bar"><button class="btn" data-add="housing">+ Añadir alojamiento</button></div>
@@ -72,15 +66,14 @@
 
   <!-- ============ ACTIVITIES & GAMES (VOTING) ============ -->
   <section id="activities" class="tab">
-    <div class="pink sec-head">
-      <h2 class="display">Activities &amp; games</h2>
-      <figure class="polaroid mini tilt-r"><img src="assets/selfie.jpg" alt=""></figure>
+    <div class="sec-head">
+      <h2 class="serif-title light">Activities <span class="script">&amp; games</span></h2>
+      <figure class="polaroid mini tilt-r"><img src="assets/masquerade.jpg" alt=""></figure>
     </div>
-    <div class="checks"></div>
-    <div class="maroon vote-bar">
+    <div class="vote-bar">
       <div class="voter-line">
         <span id="voter-name"></span>
-        <button class="btn ghost-light sm" id="change-voter">Cambiar nombre</button>
+        <button class="btn ghost sm" id="change-voter">Cambiar nombre</button>
       </div>
       <div class="zone-filter" id="zone-filter"></div>
     </div>
@@ -95,29 +88,27 @@
 
   <!-- ============ TRAVEL ============ -->
   <section id="travel" class="tab">
-    <div class="pink sec-head">
-      <h2 class="display">Travel</h2>
+    <div class="sec-head">
+      <h2 class="serif-title light">The <span class="script">travel</span></h2>
       <figure class="polaroid mini tilt-l"><img src="assets/green-dress.jpg" alt=""></figure>
     </div>
-    <div class="checks"></div>
     <div class="section">
-      <h3 class="display sub-title">Flights</h3>
+      <h3 class="serif-title sm">Flights</h3>
       <div class="edit-bar"><button class="btn" data-add="flights">+ Añadir vuelo</button></div>
       <div id="flights"></div>
 
-      <h3 class="display sub-title mt">Getting around</h3>
+      <h3 class="serif-title sm mt">Getting <span class="script">around</span></h3>
       <div class="edit-bar"><button class="btn" data-add="transport">+ Añadir transporte</button></div>
       <div id="transport" class="cards"></div>
     </div>
   </section>
 
   <footer class="footer">
-    <div class="checks"></div>
     <div class="footer-tools">
       <button id="toggle-edit" class="btn ghost-light sm">✎ Editar</button>
       <span class="edit-only">
         <button class="btn ghost-light sm" id="edit-settings">Ajustes</button>
-        <button class="btn sm" id="export">Descargar data.js</button>
+        <button class="btn light sm" id="export">Descargar data.js</button>
         <button class="btn ghost-light sm" id="reset">Descartar cambios</button>
       </span>
     </div>
@@ -126,7 +117,7 @@
 
   <dialog id="dialog">
     <form method="dialog" id="dialog-form">
-      <h3 class="display sm" id="dialog-title"></h3>
+      <h3 class="serif-title sm" id="dialog-title"></h3>
       <div id="dialog-fields"></div>
       <div class="dialog-actions">
         <button value="cancel" class="btn ghost sm" formnovalidate>Cancelar</button>
@@ -136,6 +127,6 @@
   </dialog>
 
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

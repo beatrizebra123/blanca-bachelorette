@@ -163,7 +163,7 @@
       const totalVoters = new Set(votes.filter((v) => data.options.some((o) => o.id === v.option_id && o.cat === cat.id)).map((v) => v.voter)).size;
       document.getElementById("vote-" + cat.id).innerHTML = `
         <div class="vote-head">
-          <h3 class="display">${cat.title}</h3>
+          <h3 class="serif-title sm">${cat.title}</h3>
           <span>${totalVoters} ${totalVoters === 1 ? "persona ha votado" : "personas han votado"}</span>
         </div>
         <div class="edit-bar"><button class="btn sm" data-add-opt="${cat.id}">+ Añadir opción</button></div>
@@ -355,17 +355,19 @@
     const topId = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
     const top = topId && data.options.find((o) => o.id === topId);
     const arrivals = data.flights.filter((f) => f.direction === "Llegada").length;
+    const castle = "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg/1280px-View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg";
+    const pics = { housing: castle, activities: "assets/masquerade.jpg", travel: "assets/green-dress.jpg" };
     const tiles = [
-      ["schedule", "Schedule", `Jueves 27 a domingo 30 de mayo. ${data.activities.length} planes en el horario, ${confirmed} confirmados.`],
       ["housing", "Housing", chosenHouse ? `Elegido: ${chosenHouse.name}.` : `${data.housing.length} opciones en standby: ${data.housing.map((h) => h.name.split(":")[0]).join(", ")}.`],
       ["activities", "Activities & games", `${data.options.length} opciones para votar entre planes, juegos, restaurantes y bares. ${voterCount ? `${voterCount} ${voterCount === 1 ? "persona ha" : "personas han"} votado${top ? `; va ganando ${top.title}` : ""}.` : "Aún nadie ha votado."}`],
       ["travel", "Travel", `${data.flights.length} vuelos apuntados (${arrivals} llegadas). Transporte: ${data.transport.map((t) => t.title).join(", ")}.`],
     ];
-    el.innerHTML = tiles.map(([id, title, text]) => `
+    el.innerHTML = tiles.map(([id, title, text], i) => `
       <a class="summary-card" href="#${id}">
-        <h2 class="display">${esc(title)}</h2>
+        <figure class="polaroid ${i % 2 ? "tilt-r" : "tilt-l"}"><img src="${pics[id]}" alt=""></figure>
+        <h3>${esc(title)}</h3>
         <p>${esc(text)}</p>
-        <span class="go">Ver →</span>
+        <span class="btn light sm">Ver más</span>
       </a>`).join("");
   }
 
