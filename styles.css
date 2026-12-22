@@ -66,6 +66,7 @@ a { color: inherit; }
 .summary-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .8rem; text-decoration: none; color: var(--cream); }
 .summary-card .polaroid { width: auto; margin-bottom: 1rem; transition: transform .25s; }
 .summary-card .polaroid img { height: 230px; width: auto; max-width: 100%; }
+.summary-card[href="#activities"] .polaroid img { width: 230px; aspect-ratio: 1; object-fit: cover; object-position: center 48%; }
 .summary-card:hover .polaroid { transform: rotate(0) scale(1.03); }
 .summary-card h3 { font-family: var(--serif); font-weight: 400; font-size: 2rem; letter-spacing: -.03em; margin: 0; line-height: 1; }
 .summary-card p { margin: 0; font-size: .9rem; max-width: 32ch; opacity: .9; }
