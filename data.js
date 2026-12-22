@@ -30,7 +30,7 @@ window.DATA = {
       "name": "WildLand: Aldourie Castle or Hope Lodge",
       "location": "Loch Ness, Highlands",
       "owner": "Nora",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg/1280px-View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg",
+      "image": "assets/aldourie.jpg",
       "link": "https://wildland.scot",
       "priceTotal": 0,
       "beds": 0,

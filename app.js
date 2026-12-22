@@ -54,7 +54,7 @@
       ["title", "Name"], ["description", "Description", "textarea"], ["price", "Price (£)", "number"] ] },
     settings: { title: "Settings", fields: [
       ["bride", "Bride's name"], ["destination", "Destination"], ["groupSize", "Number of people", "number"] ] },
-    voter: { title: "Who are you?", fields: [["name", "Your name (so we can see who voted)"]] },
+    voter: { title: "Who are you?", fields: [["name", "Your name (a first name or nickname; everyone who opens the site can see it)"]] },
   };
 
   // ---------- dialog ----------
@@ -115,7 +115,7 @@
 
   async function loadVotes() {
     try {
-      const r = await fetch(`${SB_URL}/rest/v1/bach_votes?select=option_id,voter`, { headers: sbHeaders });
+      const r = await fetch(`${SB_URL}/rest/v1/bach_votes?select=option_id,voter`, { headers: sbHeaders, credentials: "omit" });
       if (!r.ok) throw new Error(r.status);
       votes = await r.json(); votesOk = true;
     } catch (e) { votesOk = false; }
@@ -138,8 +138,8 @@
     renderVotes();
     try {
       const r = has
-        ? await fetch(`${SB_URL}/rest/v1/bach_votes?option_id=eq.${encodeURIComponent(optionId)}&voter=eq.${encodeURIComponent(me)}`, { method: "DELETE", headers: sbHeaders })
-        : await fetch(`${SB_URL}/rest/v1/bach_votes`, { method: "POST", headers: { ...sbHeaders, Prefer: "return=minimal" }, body: JSON.stringify({ option_id: optionId, voter: me }) });
+        ? await fetch(`${SB_URL}/rest/v1/bach_votes?option_id=eq.${encodeURIComponent(optionId)}&voter=eq.${encodeURIComponent(me)}`, { method: "DELETE", headers: sbHeaders, credentials: "omit" })
+        : await fetch(`${SB_URL}/rest/v1/bach_votes`, { method: "POST", credentials: "omit", headers: { ...sbHeaders, Prefer: "return=minimal" }, body: JSON.stringify({ option_id: optionId, voter: me }) });
       if (!r.ok && r.status !== 409) throw new Error(r.status);
     } catch (e) { alert("Your vote could not be saved. Please try again."); }
     loadVotes();
@@ -216,7 +216,7 @@
       return `
       <article class="card ${h.chosen ? "chosen" : ""}">
         ${h.chosen ? '<span class="badge">Chosen</span>' : ""}
-        ${safeUrl(h.image) ? `<img class="card-img" src="${esc(safeUrl(h.image))}" alt="${esc(h.name)}">` : `<div class="card-img placeholder">Option ${i + 1}</div>`}
+        ${safeUrl(h.image) ? `<img class="card-img" referrerpolicy="no-referrer" src="${esc(safeUrl(h.image))}" alt="${esc(h.name)}">` : `<div class="card-img placeholder">Option ${i + 1}</div>`}
         <div class="card-body">
           <span class="meta">${esc(h.location)}${h.beds ? ", sleeps " + esc(h.beds) : ""}</span>
           <h3>${esc(h.name)}</h3>
@@ -315,6 +315,8 @@
   });
 
   document.getElementById("change-voter").addEventListener("click", () => askVoter());
+  // Editing tools only appear when the address ends in ?edit
+  document.body.classList.toggle("can-edit", new URLSearchParams(location.search).has("edit"));
   document.getElementById("toggle-edit").addEventListener("click", (e) => {
     const on = document.body.classList.toggle("editing");
     e.target.textContent = on ? "✓ Done editing" : "✎ Edit";
@@ -345,6 +347,7 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   window.addEventListener("hashchange", showTab);
+  window.addEventListener("load", () => setTimeout(() => window.scrollTo({ top: 0, behavior: "instant" }), 0));
 
   // ---------- landing summaries ----------
   function renderSummaries() {
@@ -357,7 +360,7 @@
     const topId = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
     const top = topId && data.options.find((o) => o.id === topId);
     const arrivals = data.flights.filter((f) => f.direction === "Arrival").length;
-    const castle = "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg/1280px-View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg";
+    const castle = "assets/aldourie.jpg";
     const pics = { housing: castle, activities: "assets/masquerade.jpg", travel: "assets/green-dress.jpg" };
     const tiles = [
       ["housing", "Housing", chosenHouse ? `Chosen: ${chosenHouse.name}.` : `${data.housing.length} options on standby: ${data.housing.map((h) => h.name.split(":")[0]).join(", ")}.`],

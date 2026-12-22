@@ -1,3 +1,6 @@
+@font-face { font-family: "Bodoni Moda"; font-weight: 400 500; font-display: swap; src: url(assets/fonts/bodoni-moda.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Jost"; font-weight: 400 600; font-display: swap; src: url(assets/fonts/jost.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Pinyon Script"; font-weight: 400; font-display: swap; src: url(assets/fonts/pinyon-script.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --red: #bf2430;
   --red-2: #d4434d;
@@ -167,6 +170,19 @@ body.editing .edit-inline { display: inline-flex !important; }
 /* ---------- FOOTER ---------- */
 .footer { background: var(--red); text-align: center; padding: 1.4rem 1rem 1.8rem; border-top: 1px solid rgba(246,239,231,.3); }
 .footer-tools { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; }
+
+.legal-links { display: flex; justify-content: center; gap: .6rem 1.6rem; flex-wrap: wrap; }
+.legal-links a { color: var(--cream); font-size: .85rem; padding: .3rem 0; }
+body:not(.can-edit) .footer-tools { display: none; }
+.can-edit .footer-tools { margin-top: 1rem; }
+
+/* ---------- LEGAL ---------- */
+.section.legal { max-width: 720px; font-size: 1rem; }
+.legal h2 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.1; margin: 2rem 0 .6rem; }
+.legal p { margin: 0 0 .9rem; }
+.legal ul { margin: 0 0 .9rem; padding-left: 1.2rem; }
+.legal li { margin-bottom: .5rem; }
+.legal a, .credit a { color: inherit; overflow-wrap: anywhere; }
 
 /* ---------- DIALOG ---------- */
 dialog { border: 0; background: var(--cream); padding: 1.8rem; width: min(480px, 92vw); color: var(--red); font-family: var(--sans); }
