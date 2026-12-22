@@ -1,17 +1,16 @@
 // =====================================================================
-//  DATOS DE LA WEB
-//  Todo lo que se ve en la web sale de aquí. Puedes:
-//   a) Editarlo a mano en este archivo, o
-//   b) Usar el botón "✎ Editar" de la web, añadir cosas y luego pulsar
-//      "Descargar data.js" y sustituir este archivo en GitHub.
+//  SITE DATA
+//  Everything shown on the site comes from here. You can:
+//   a) edit this file by hand, or
+//   b) use the "✎ Edit" button on the site, then "Download data.js"
+//      and replace this file on GitHub.
 // =====================================================================
 window.DATA = {
   "settings": {
     "bride": "Blanca",
     "destination": "Scotland",
     "groupSize": 10,
-    "startDate": "2027-05-27",
-    "note": "Chicas, no me puedo creer que esto esté pasando. Si estás leyendo esto es que alguien se ha currado muchísimo la organización y yo ya estoy emocionada.\n\nEste finde es todo lo que podía pedir: buen tiempo (cruzamos los dedos), la mejor compañía y ni un solo plan que implique madrugar."
+    "startDate": "2027-05-27"
   },
   "housing": [
     {
@@ -23,31 +22,31 @@ window.DATA = {
       "link": "https://thefifearms.com",
       "priceTotal": 0,
       "beds": 16,
-      "notes": "En standby. Propuesta de grupo recibida para el jueves 27 de mayo de 2027.\n8 habitaciones disponibles (todas para 2 personas):\n· 1 × Nature and Poetry\n· 5 × Victoriana Suite\n· 2 × Royal Suite",
+      "notes": "On standby. Group proposal received for Thursday 27 May 2027.\n8 rooms available (each sleeps 2):\n· 1 × Nature and Poetry\n· 5 × Victoriana Suite\n· 2 × Royal Suite",
       "chosen": false
     },
     {
       "id": "h2",
-      "name": "WildLand: Aldourie Castle o Hope Lodge",
+      "name": "WildLand: Aldourie Castle or Hope Lodge",
       "location": "Loch Ness, Highlands",
       "owner": "Nora",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg/1280px-View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg",
       "link": "https://wildland.scot",
       "priceTotal": 0,
       "beds": 0,
-      "notes": "En standby. Para nuestras fechas están libres Aldourie Castle y Hope Lodge (recién abierta); Kinloch Lodge ya está reservada.\nHope Lodge incluye cada día actividades guiadas (programa «Daily Rhythms»).\nNora tiene los folletos y las tarifas de 2027 de las dos.",
+      "notes": "On standby. Aldourie Castle and the newly opened Hope Lodge are both free on our dates; Kinloch Lodge is already booked.\nHope Lodge includes guided activities every day (the “Daily Rhythms” programme).\nNora has the brochures and 2027 rates for both.",
       "chosen": false
     },
     {
       "id": "h3",
       "name": "Balcarres Estate: West Muircambus Farmhouse",
       "location": "Colinsburgh, Fife (East Neuk)",
-      "owner": "Beatriz y Julián",
+      "owner": "Beatriz & Julián",
       "image": "https://images.squarespace-cdn.com/content/v1/63bf73aae49f374883c76216/e5802042-e63b-4d25-b406-bffcc0deddce/1B6A7218.jpg",
       "link": "https://www.balcarresestate.com/west-muircambus-farmhouse",
       "priceTotal": 0,
       "beds": 10,
-      "notes": "En standby. Granja junto al mar sobre Largo Bay: 5 habitaciones (4 con baño), vistas al mar, barbacoa y hoguera. Máximo 10 personas.\nLa finca tiene otras 4 casitas para 2–4 personas más.\nPrecio: pedir presupuesto (stay@balcarresestate.co.uk).",
+      "notes": "On standby. Coastal farmhouse above Largo Bay: 5 bedrooms (4 en suite), sea views, barbecue and fire pit. Sleeps 10 max.\nThe estate has 4 more cottages for 2–4 people each.\nPrice: ask for a quote (stay@balcarresestate.co.uk).",
       "chosen": false
     }
   ],
@@ -55,64 +54,53 @@ window.DATA = {
     {
       "id": "a1",
       "day": "2027-05-27",
-      "time": "18:00",
-      "title": "Llegada y welcome drinks",
-      "place": "En la casa",
+      "time": "",
+      "title": "TBC",
+      "place": "",
       "price": 0,
       "link": "",
-      "notes": "Ejemplo",
-      "chosen": true
+      "notes": "",
+      "chosen": false
     },
     {
       "id": "a2",
       "day": "2027-05-28",
-      "time": "11:00",
-      "title": "Barco / catamarán",
-      "place": "Por confirmar",
-      "price": 65,
+      "time": "",
+      "title": "TBC",
+      "place": "",
+      "price": 0,
       "link": "",
-      "notes": "Ejemplo de opción",
+      "notes": "",
       "chosen": false
     },
     {
       "id": "a3",
-      "day": "2027-05-28",
-      "time": "11:00",
-      "title": "Día de spa",
-      "place": "Por confirmar",
-      "price": 50,
+      "day": "2027-05-29",
+      "time": "",
+      "title": "TBC",
+      "place": "",
+      "price": 0,
       "link": "",
-      "notes": "Ejemplo de opción",
+      "notes": "",
       "chosen": false
     },
     {
       "id": "a4",
-      "day": "2027-05-29",
-      "time": "21:30",
-      "title": "Cena de gala + fiesta",
-      "place": "Por confirmar",
-      "price": 80,
-      "link": "",
-      "notes": "Ejemplo",
-      "chosen": false
-    },
-    {
-      "id": "a5",
       "day": "2027-05-30",
-      "time": "13:00",
-      "title": "Brunch de despedida",
-      "place": "Por confirmar",
-      "price": 30,
+      "time": "",
+      "title": "TBC",
+      "place": "",
+      "price": 0,
       "link": "",
-      "notes": "Ejemplo",
+      "notes": "",
       "chosen": false
     }
   ],
   "flights": [
     {
       "id": "f1",
-      "name": "Ejemplo: Blanca",
-      "direction": "Llegada",
+      "name": "Example",
+      "direction": "Arrival",
       "day": "2027-05-27",
       "flight": "IB0000",
       "route": "MAD → ???",
@@ -122,22 +110,22 @@ window.DATA = {
   "transport": [
     {
       "id": "t1",
-      "title": "Aeropuerto → casa",
-      "detail": "Ejemplo: minivan reservada para el grupo. Quedamos en la salida de llegadas.",
+      "title": "Airport → house",
+      "detail": "Example: minivan booked for the group. Meet at the arrivals exit.",
       "price": 15
     },
     {
       "id": "t2",
-      "title": "Moverse allí",
-      "detail": "Ejemplo: taxis / alquiler de coche. Completar.",
+      "title": "Getting around",
+      "detail": "Example: taxis / car hire. To be completed.",
       "price": 0
     }
   ],
   "merch": [
     {
       "id": "m1",
-      "title": "Camisetas",
-      "description": "Las está haciendo ANALISA. Diseño por decidir: pasadle vuestra talla.",
+      "title": "T-shirts",
+      "description": "ANALISA is making them. Design TBC: send her your size.",
       "price": 0,
       "image": ""
     }
@@ -147,18 +135,18 @@ window.DATA = {
       "id": "p1",
       "cat": "planes",
       "area": "h1",
-      "title": "Destilería Royal Lochnagar: tour",
-      "price": "£20 / pers",
-      "notes": "Tour «Expressions». A ~17 min en coche de Braemar.",
+      "title": "Royal Lochnagar Distillery: tour",
+      "price": "£20 / person",
+      "notes": "“Expressions” tour. About 17 min by car from Braemar.",
       "link": "https://www.chasingthelongroad.com/scotland/things-to-do-braemar/"
     },
     {
       "id": "p2",
       "cat": "planes",
       "area": "h1",
-      "title": "Royal Lochnagar: cata en la bodega",
-      "price": "£40 / pers",
-      "notes": "Cata de 4 whiskies en el almacén.",
+      "title": "Royal Lochnagar: warehouse tasting",
+      "price": "£40 / person",
+      "notes": "Tasting of 4 whiskies in the warehouse.",
       "link": "https://www.chasingthelongroad.com/scotland/things-to-do-braemar/"
     },
     {
@@ -166,44 +154,44 @@ window.DATA = {
       "cat": "planes",
       "area": "h1",
       "title": "Braemar Castle",
-      "price": "£16 / pers",
-      "notes": "Visita al castillo. Abre todos los días de mayo a septiembre, 10:00–17:00.",
+      "price": "£16 / person",
+      "notes": "Castle visit. Open daily May to September, 10:00–17:00.",
       "link": "https://www.braemarcastle.co.uk"
     },
     {
       "id": "p4",
       "cat": "planes",
       "area": "h1",
-      "title": "Safari en Land Rover por las Highlands",
-      "price": "Por confirmar",
-      "notes": "Braemar Highland Experience: caminos privados por las colinas, con ciervos, águilas y urogallos.",
+      "title": "Highland Land Rover safari",
+      "price": "TBC",
+      "notes": "Braemar Highland Experience: private hill roads, with deer, eagles and grouse.",
       "link": "https://www.visitcairngorms.com/listing/1556/braemar-highland-experience/"
     },
     {
       "id": "p5",
       "cat": "planes",
       "area": "h1",
-      "title": "Wild swimming / paseo guiado",
-      "price": "Por confirmar",
-      "notes": "Wild Braemar: baño en agua salvaje guiado, rutas a pie y talleres creativos.",
+      "title": "Wild swimming / guided walk",
+      "price": "TBC",
+      "notes": "Wild Braemar: guided wild swimming, walks and creative workshops.",
       "link": "https://www.visitcairngorms.com/listing/2869/wild-braemar/"
     },
     {
       "id": "p6",
       "cat": "planes",
       "area": "h1",
-      "title": "Pack hen weekend Cairngorms",
-      "price": "£300 / pers",
-      "notes": "Cairngorms Activities: 2 noches, mínimo 12 personas (precio para 12–16). No está claro que sea en Braemar: preguntar.",
+      "title": "Cairngorms hen weekend package",
+      "price": "£300 / person",
+      "notes": "Cairngorms Activities: 2 nights, minimum 12 people (price for 12–16). Not clear if it is in Braemar: ask.",
       "link": "https://www.cairngormsactivities.co.uk/hen-parties"
     },
     {
       "id": "p7",
       "cat": "planes",
       "area": "h1",
-      "title": "Barranquismo + cata de whisky",
-      "price": "£105 / pers",
-      "notes": "«Wet, Wild & Whisky» en Aviemore (lejos de Braemar): barranquismo y cata en Dalwhinnie.",
+      "title": "Canyoning + whisky tasting",
+      "price": "£105 / person",
+      "notes": "“Wet, Wild & Whisky” in Aviemore (far from Braemar): canyoning and a Dalwhinnie tasting.",
       "link": "https://www.activeoutdoorpursuits.com/aviemore-cairngorms-outdoor-activities/outdoor-activities-for-groups/stag-hen-weekends-in-aviemore/"
     },
     {
@@ -211,71 +199,71 @@ window.DATA = {
       "cat": "planes",
       "area": "h2",
       "title": "Hope Lodge: Daily Rhythms",
-      "price": "Incluido",
-      "notes": "Si elegimos Hope Lodge, cada día incluye actividades guiadas (Nora tiene el folleto).",
+      "price": "Included",
+      "notes": "If we choose Hope Lodge, guided activities are included every day (Nora has the brochure).",
       "link": "https://wildland.scot"
     },
     {
       "id": "p9",
       "cat": "planes",
       "area": "h2",
-      "title": "Playa de Dores + Dores Inn",
-      "price": "Gratis",
-      "notes": "Playa en el lago, al lado de Aldourie. El parking es para clientes del Dores Inn.",
+      "title": "Dores Beach + Dores Inn",
+      "price": "Free",
+      "notes": "Beach on the loch, close to Aldourie. The car park is for Dores Inn customers.",
       "link": ""
     },
     {
       "id": "p10",
       "cat": "planes",
       "area": "h2",
-      "title": "Crucero por el Loch Ness (50 min)",
-      "price": "desde £25 / pers",
-      "notes": "Sale de Clansman Harbour, con vistas a Urquhart Castle.",
+      "title": "Loch Ness cruise (50 min)",
+      "price": "from £25 / person",
+      "notes": "Leaves from Clansman Harbour, with views of Urquhart Castle.",
       "link": "https://lochnesscruises.org/"
     },
     {
       "id": "p11",
       "cat": "planes",
       "area": "h2",
-      "title": "Crucero + Urquhart Castle",
-      "price": "desde £57 / pers",
-      "notes": "Media jornada desde Inverness: autobús, barco y visita al castillo.",
+      "title": "Cruise + Urquhart Castle",
+      "price": "from £57 / person",
+      "notes": "Half day from Inverness: coach, boat and castle visit.",
       "link": "https://lochnesscruises.org/"
     },
     {
       "id": "p12",
       "cat": "planes",
       "area": "h2",
-      "title": "Barco privado con patrón",
-      "price": "desde £800 / grupo",
-      "notes": "Barco solo para nosotras por el lago.",
+      "title": "Private boat with skipper",
+      "price": "from £800 / group",
+      "notes": "A boat on the loch just for us.",
       "link": "https://lochnesscruises.org/"
     },
     {
       "id": "p13",
       "cat": "planes",
       "area": "h2",
-      "title": "Canoa guiada por el Loch Ness",
-      "price": "£30 (1 h) · £54 (2 h) / pers",
-      "notes": "Sale de Fort Augustus. Los precios cambian según temporada.",
+      "title": "Guided canoe on Loch Ness",
+      "price": "£30 (1 h) · £54 (2 h) / person",
+      "notes": "Leaves from Fort Augustus. Prices change with the season.",
       "link": "https://www.visitscotland.com/info/tours/canoe-explorer-tour-loch-ness-1a3a5d56"
     },
     {
       "id": "p14",
       "cat": "planes",
       "area": "h2",
-      "title": "Kayak media jornada",
-      "price": "desde £240",
-      "notes": "Explore Highland. Confirmar si el precio es por persona o por grupo.",
+      "title": "Half-day kayaking",
+      "price": "from £240",
+      "notes": "Explore Highland. Check whether the price is per person or per group.",
       "link": "http://www.explorehighland.com/paddle-loch-ness/"
     },
     {
       "id": "p15",
       "cat": "planes",
       "area": "h3",
-      "title": "Barco a la Isle of May",
-      "price": "£45 / pers",
-      "notes": "Sale de Anstruther, con desembarco (frailecillos en mayo). Vuelta sin bajar: £35.",
+      "title": "Boat trip to the Isle of May",
+      "price": "£45 / person",
+      "notes": "Leaves from Anstruther and lands on the island (puffins in May). Cruise without landing: £35.",
       "link": "https://www.isleofmayboattrips.co.uk/trips-php"
     },
     {
@@ -283,17 +271,17 @@ window.DATA = {
       "cat": "planes",
       "area": "h3",
       "title": "Kingsbarns Distillery: tour",
-      "price": "£25 / pers",
-      "notes": "Unos 60 min, con cata de 3 whiskies. Cerca de St Andrews.",
+      "price": "£25 / person",
+      "notes": "About 60 min, with a tasting of 3 whiskies. Near St Andrews.",
       "link": "https://www.getyourguide.com/kingsbarns-distillery-l130963/"
     },
     {
       "id": "p17",
       "cat": "planes",
       "area": "h3",
-      "title": "Paddle surf / kayak en Elie",
+      "title": "Paddleboarding / kayaking in Elie",
       "price": "£25 / h · £35 / 2 h",
-      "notes": "Elie Watersports: alquiler de tabla o kayak. Clase de paddle surf ~£35 / h. El traje de neopreno se paga aparte.",
+      "notes": "Elie Watersports: board or kayak hire. Paddleboarding lesson ~£35 / h. Wetsuit hire is extra.",
       "link": "https://www.eliewatersports.co.uk/prices/"
     },
     {
@@ -301,16 +289,16 @@ window.DATA = {
       "cat": "planes",
       "area": "h3",
       "title": "Elie Chain Walk",
-      "price": "Gratis",
-      "notes": "Ruta por las rocas de la costa agarradas a cadenas. Mirar las mareas antes.",
+      "price": "Free",
+      "notes": "Scramble along the coastal rocks holding on to chains. Check the tides first.",
       "link": ""
     },
     {
       "id": "p19",
       "cat": "planes",
       "area": "h3",
-      "title": "Ruta por los pueblos del East Neuk",
-      "price": "Gratis",
+      "title": "East Neuk villages route",
+      "price": "Free",
       "notes": "Elie → St Monans → Pittenweem → Anstruther (fish & chips) → Crail.",
       "link": "https://twoscotsabroad.com/east-neuk-scotland-fife-s-fishing-villages-from-elie-to-crail/"
     },
@@ -318,27 +306,27 @@ window.DATA = {
       "id": "p20",
       "cat": "planes",
       "area": "h3",
-      "title": "Golf en St Andrews / Dumbarnie Links",
-      "price": "Por confirmar",
-      "notes": "Dumbarnie Links está pegado a la casa.",
+      "title": "Golf in St Andrews / Dumbarnie Links",
+      "price": "TBC",
+      "notes": "Dumbarnie Links is right by the house.",
       "link": ""
     },
     {
       "id": "j1",
       "cat": "juegos",
       "area": "",
-      "title": "¿Quién conoce mejor a Blanca?",
+      "title": "Who knows Blanca best?",
       "price": "",
-      "notes": "Quiz sobre la novia. La que más acierte, gana premio.",
+      "notes": "Quiz about the bride. Most correct answers wins a prize.",
       "link": ""
     },
     {
       "id": "j2",
       "cat": "juegos",
       "area": "",
-      "title": "Retos de la novia",
+      "title": "Bride dares",
       "price": "",
-      "notes": "Lista de retos que Blanca tiene que cumplir durante la noche.",
+      "notes": "A list of dares Blanca has to complete during the night.",
       "link": ""
     },
     {
@@ -347,43 +335,43 @@ window.DATA = {
       "area": "",
       "title": "Mr & Mrs",
       "price": "",
-      "notes": "Preguntamos antes al novio y Blanca tiene que adivinar sus respuestas. Cada fallo, un chupito.",
+      "notes": "We ask the groom first and Blanca has to guess his answers. Every miss, a shot.",
       "link": ""
     },
     {
       "id": "j4",
       "cat": "juegos",
       "area": "",
-      "title": "Bingo de la despedida",
+      "title": "Hen party bingo",
       "price": "",
-      "notes": "Cartones con cosas que pueden pasar en la noche. La primera en completar línea gana.",
+      "notes": "Cards with things that might happen during the night. First to complete a line wins.",
       "link": ""
     },
     {
       "id": "j5",
       "cat": "juegos",
       "area": "",
-      "title": "Yo nunca",
+      "title": "Never have I ever",
       "price": "",
-      "notes": "El clásico, con preguntas preparadas sobre Blanca y el grupo.",
+      "notes": "The classic, with questions prepared about Blanca and the group.",
       "link": ""
     },
     {
       "id": "j6",
       "cat": "juegos",
       "area": "",
-      "title": "Búsqueda del tesoro",
+      "title": "Treasure hunt",
       "price": "",
-      "notes": "Pistas por el pueblo o la casa hasta llegar a la sorpresa final.",
+      "notes": "Clues around the village or the house leading to a final surprise.",
       "link": ""
     },
     {
       "id": "j7",
       "cat": "juegos",
       "area": "",
-      "title": "Concurso de looks",
+      "title": "Best look contest",
       "price": "",
-      "notes": "Cada noche un dress code y votamos el mejor look.",
+      "notes": "A dress code every night and we vote for the best look.",
       "link": ""
     },
     {
@@ -392,7 +380,7 @@ window.DATA = {
       "area": "",
       "title": "Karaoke battle",
       "price": "",
-      "notes": "Por equipos. La novia es jurado.",
+      "notes": "In teams. The bride is the judge.",
       "link": ""
     },
     {
@@ -400,8 +388,8 @@ window.DATA = {
       "cat": "restaurantes",
       "area": "h1",
       "title": "Clunie Dining Room (Fife Arms)",
-      "price": "£70–95 / pers",
-      "notes": "Restaurante del hotel, recomendado por Michelin. Cena de 3 platos con vino. Reservar con antelación.",
+      "price": "£70–95 / person",
+      "notes": "The hotel restaurant, listed in the Michelin Guide. 3-course dinner with wine. Book ahead.",
       "link": "https://thefifearms.com/eat-drink/the-clunie-dining-room/"
     },
     {
@@ -410,7 +398,7 @@ window.DATA = {
       "area": "h1",
       "title": "The Flying Stag (Fife Arms)",
       "price": "££",
-      "notes": "El pub del hotel: comida de pub de buena calidad y mucho ambiente. Suele llenarse, mejor reservar.",
+      "notes": "The hotel pub: good pub food and a great atmosphere. It gets busy, so better to book.",
       "link": "https://www.tripadvisor.com/Restaurant_Review-g551904-d1933461-Reviews-The_Clunie_Dining_Room-Braemar_Aberdeenshire_Scotland.html"
     },
     {
@@ -419,7 +407,7 @@ window.DATA = {
       "area": "h2",
       "title": "The Dores Inn",
       "price": "££",
-      "notes": "Al lado de Aldourie, a orillas del Loch Ness. Comida escocesa a buen precio.",
+      "notes": "Close to Aldourie, on the shore of Loch Ness. Good-value Scottish food.",
       "link": "https://www.tripadvisor.co.uk/Restaurant_Review-g186543-d1317875-Reviews-Dores_Inn-Inverness_Scottish_Highlands_Scotland.html"
     },
     {
@@ -427,8 +415,8 @@ window.DATA = {
       "cat": "restaurantes",
       "area": "h2",
       "title": "Rocpool (Inverness)",
-      "price": "£24–46 / pers",
-      "notes": "Brasserie junto al río, recomendada por Michelin. Reservar antes.",
+      "price": "£24–46 / person",
+      "notes": "Riverside brasserie, listed in the Michelin Guide. Book ahead.",
       "link": "https://guide.michelin.com/gb/en/highland/inverness/restaurant/rocpool"
     },
     {
@@ -436,8 +424,8 @@ window.DATA = {
       "cat": "restaurantes",
       "area": "h2",
       "title": "The Kitchen Brasserie (Inverness)",
-      "price": "2 platos desde £25",
-      "notes": "La cena seria con mejor precio de Inverness.",
+      "price": "2 courses from £25",
+      "notes": "Best-value proper dinner in Inverness.",
       "link": "https://www.venturehighland.com/blog/best-restaurants-inverness"
     },
     {
@@ -446,7 +434,7 @@ window.DATA = {
       "area": "h3",
       "title": "The Ship Inn (Elie)",
       "price": "££",
-      "notes": "Pub de marisco en la playa de Elie.",
+      "notes": "Seafood pub on Elie beach.",
       "link": "https://www.thingstodopost.org/where-to-eat-in-elie-the-best-restaurants-and-bars-103027"
     },
     {
@@ -455,7 +443,7 @@ window.DATA = {
       "area": "h3",
       "title": "The Cellar (Anstruther)",
       "price": "££££",
-      "notes": "El más fino del East Neuk. Para una cena especial.",
+      "notes": "The fanciest in the East Neuk. For a special dinner.",
       "link": "https://www.opentable.com/neighborhood/uk/angus/fife/anstruther-restaurants"
     },
     {
@@ -463,8 +451,8 @@ window.DATA = {
       "cat": "restaurantes",
       "area": "h3",
       "title": "Anstruther Fish Bar",
-      "price": "~£20 / pers",
-      "notes": "Fish & chips famoso. Plan barato y divertido.",
+      "price": "~£20 / person",
+      "notes": "Famous fish & chips. A cheap and fun plan.",
       "link": "https://wanderlog.com/list/geoCategory/200798/where-to-eat-best-restaurants-in-anstruther"
     },
     {
@@ -473,7 +461,7 @@ window.DATA = {
       "area": "h1",
       "title": "Elsa's Bar (Fife Arms)",
       "price": "£££",
-      "notes": "El bar de cócteles del hotel.",
+      "notes": "The hotel cocktail bar.",
       "link": "https://thefifearms.com"
     },
     {
@@ -482,7 +470,7 @@ window.DATA = {
       "area": "h1",
       "title": "The Flying Stag",
       "price": "££",
-      "notes": "Pub con ambiente para la primera copa.",
+      "notes": "Lively pub for the first drink.",
       "link": ""
     },
     {
@@ -491,7 +479,7 @@ window.DATA = {
       "area": "h2",
       "title": "The Dores Inn",
       "price": "££",
-      "notes": "Copas con vistas al lago, a 5 min de la casa.",
+      "notes": "Drinks with loch views, close to Aldourie.",
       "link": ""
     },
     {
@@ -500,7 +488,7 @@ window.DATA = {
       "area": "h2",
       "title": "Hootananny (Inverness)",
       "price": "££",
-      "notes": "Pub con música en directo.",
+      "notes": "Pub with live music.",
       "link": ""
     },
     {
@@ -509,7 +497,7 @@ window.DATA = {
       "area": "h2",
       "title": "Black Isle Bar (Inverness)",
       "price": "££",
-      "notes": "Cervezas artesanas y terraza.",
+      "notes": "Craft beers and a terrace.",
       "link": ""
     },
     {
@@ -518,7 +506,7 @@ window.DATA = {
       "area": "h3",
       "title": "Buck's Bar (St Andrews)",
       "price": "££",
-      "notes": "Bar rock'n'roll: cócteles, bourbon y pollo frito. Cócteles con descuento de lunes a miércoles.",
+      "notes": "Rock'n'roll bar: cocktails, bourbon and fried chicken. Discounted cocktails Monday to Wednesday.",
       "link": "https://www.hardens.com/restaurants/st+andrews/"
     },
     {
@@ -527,7 +515,7 @@ window.DATA = {
       "area": "h3",
       "title": "The Criterion (St Andrews)",
       "price": "££",
-      "notes": "Bar céntrico y animado.",
+      "notes": "Central, lively bar.",
       "link": ""
     },
     {
@@ -536,7 +524,7 @@ window.DATA = {
       "area": "h3",
       "title": "The Ship Inn (Elie)",
       "price": "££",
-      "notes": "Copas al atardecer en la playa.",
+      "notes": "Sunset drinks on the beach.",
       "link": ""
     }
   ]

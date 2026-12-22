@@ -10,9 +10,9 @@ Web estática (HTML + CSS + JS), lista para GitHub Pages.
 - `assets/` – fotos usadas en la web (copias de `images/` con nombres simples)
 
 ## Cómo añadir opciones y precios
-1. Abre la web y pulsa **✎ Editar** (abajo del todo).
+1. Abre la web y pulsa **✎ Edit** (abajo del todo).
 2. Añade, edita, borra o marca como elegido (★) lo que quieras.
-3. Pulsa **Descargar data.js** y sube ese archivo a GitHub sustituyendo el anterior.
+3. Pulsa **Download data.js** y sube ese archivo a GitHub sustituyendo el anterior.
    Hasta que no lo subas, los cambios solo se ven en tu navegador.
 
 Para poner foto a un alojamiento o camiseta: pega la URL de la foto, o mete la imagen en `assets/` y escribe `assets/nombre.jpg`.

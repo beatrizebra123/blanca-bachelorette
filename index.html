@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
   <nav class="nav">
@@ -24,12 +24,11 @@
         <img src="assets/dress.jpg" alt="" class="hp1">
         <img src="assets/sunglasses.jpg" alt="" class="hp2">
       </div>
-      <p class="hero-small">27 – 30 May 2027</p>
       <h1 class="hero-script">Blanca's Bach</h1>
     </header>
 
     <div class="cream-block">
-      <h2 class="serif-title center">The <span class="script">countdown</span></h2>
+      <h2 class="serif-title center">The countdown</h2>
       <div class="countdown">
         <div><span id="cd-days">0</span><small>days</small></div>
         <div><span id="cd-hours">0</span><small>hours</small></div>
@@ -37,43 +36,33 @@
         <div><span id="cd-secs">0</span><small>seconds</small></div>
       </div>
 
-      <h2 class="serif-title center mt">The <span class="script">schedule</span></h2>
-      <div class="edit-bar center-bar"><button class="btn" data-add="activities">+ Añadir al horario</button></div>
+      <h2 class="serif-title center mt">The schedule</h2>
+      <div class="edit-bar center-bar"><button class="btn" data-add="activities">+ Add to schedule</button></div>
       <div id="calendar" class="calendar"></div>
     </div>
 
     <div class="red-block">
-      <h2 class="serif-title light center">Everything <span class="script">else</span></h2>
+      <h2 class="serif-title light center">Everything else</h2>
       <div class="summary-grid" id="summaries"></div>
     </div>
   </section>
 
   <!-- ============ HOUSING ============ -->
-  <section id="housing" class="tab">
-    <div class="sec-head">
-      <h2 class="serif-title light">The <span class="script">housing</span></h2>
-      <figure class="polaroid mini tilt-l">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg/1280px-View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg" alt="Aldourie Castle">
-      </figure>
-    </div>
+  <section id="housing" class="tab" aria-label="Housing">
     <div class="section">
       <div id="housing-chosen"></div>
-      <div class="edit-bar"><button class="btn" data-add="housing">+ Añadir alojamiento</button></div>
+      <div class="edit-bar"><button class="btn" data-add="housing">+ Add a place to stay</button></div>
       <div id="housing-list" class="housing-grid"></div>
-      <p class="credit">Foto de Aldourie Castle: geograph.org.uk vía Wikimedia Commons (CC BY-SA 2.0).</p>
+      <p class="credit">Aldourie Castle photo: geograph.org.uk via Wikimedia Commons (CC BY-SA 2.0).</p>
     </div>
   </section>
 
   <!-- ============ ACTIVITIES & GAMES (VOTING) ============ -->
-  <section id="activities" class="tab">
-    <div class="sec-head">
-      <h2 class="serif-title light">Activities <span class="script">&amp; games</span></h2>
-      <figure class="polaroid mini tilt-r"><img src="assets/masquerade.jpg" alt=""></figure>
-    </div>
+  <section id="activities" class="tab" aria-label="Activities and games">
     <div class="vote-bar">
       <div class="voter-line">
         <span id="voter-name"></span>
-        <button class="btn ghost sm" id="change-voter">Cambiar nombre</button>
+        <button class="btn ghost sm" id="change-voter">Change name</button>
       </div>
       <div class="zone-filter" id="zone-filter"></div>
     </div>
@@ -87,32 +76,28 @@
   </section>
 
   <!-- ============ TRAVEL ============ -->
-  <section id="travel" class="tab">
-    <div class="sec-head">
-      <h2 class="serif-title light">The <span class="script">travel</span></h2>
-      <figure class="polaroid mini tilt-l"><img src="assets/green-dress.jpg" alt=""></figure>
-    </div>
+  <section id="travel" class="tab" aria-label="Travel">
     <div class="section">
       <h3 class="serif-title sm">Flights</h3>
-      <div class="edit-bar"><button class="btn" data-add="flights">+ Añadir vuelo</button></div>
+      <div class="edit-bar"><button class="btn" data-add="flights">+ Add flight</button></div>
       <div id="flights"></div>
 
-      <h3 class="serif-title sm mt">Getting <span class="script">around</span></h3>
-      <div class="edit-bar"><button class="btn" data-add="transport">+ Añadir transporte</button></div>
+      <h3 class="serif-title sm mt">Getting around</h3>
+      <div class="edit-bar"><button class="btn" data-add="transport">+ Add transport</button></div>
       <div id="transport" class="cards"></div>
     </div>
   </section>
 
   <footer class="footer">
     <div class="footer-tools">
-      <button id="toggle-edit" class="btn ghost-light sm">✎ Editar</button>
+      <button id="toggle-edit" class="btn ghost-light sm">✎ Edit</button>
       <span class="edit-only">
-        <button class="btn ghost-light sm" id="edit-settings">Ajustes</button>
-        <button class="btn light sm" id="export">Descargar data.js</button>
-        <button class="btn ghost-light sm" id="reset">Descartar cambios</button>
+        <button class="btn ghost-light sm" id="edit-settings">Settings</button>
+        <button class="btn light sm" id="export">Download data.js</button>
+        <button class="btn ghost-light sm" id="reset">Discard changes</button>
       </span>
     </div>
-    <p class="edit-only tiny">Los cambios se guardan en este navegador. Para que los vea todo el grupo: «Descargar data.js» y súbelo a GitHub sustituyendo el anterior. Los votos se guardan solos.</p>
+    <p class="edit-only tiny">Changes are saved in this browser only. To share them with the whole group, click “Download data.js” and upload it to GitHub, replacing the old one. Votes are saved automatically.</p>
   </footer>
 
   <dialog id="dialog">
@@ -120,13 +105,13 @@
       <h3 class="serif-title sm" id="dialog-title"></h3>
       <div id="dialog-fields"></div>
       <div class="dialog-actions">
-        <button value="cancel" class="btn ghost sm" formnovalidate>Cancelar</button>
-        <button value="ok" class="btn sm">Guardar</button>
+        <button value="cancel" class="btn ghost sm" formnovalidate>Cancel</button>
+        <button value="ok" class="btn sm">Save</button>
       </div>
     </form>
   </dialog>
 
-  <script src="data.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="data.js?v=17"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>

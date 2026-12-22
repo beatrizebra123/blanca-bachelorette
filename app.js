@@ -1,61 +1,60 @@
 (function () {
-  const STORE = "blanca-bachelorette-data-v2";
+  const STORE = "blanca-bachelorette-data-v3";
   const VOTER_KEY = "blanca-bachelorette-voter";
-  // Votos compartidos (Supabase). La clave es pública a propósito: solo permite leer/añadir/quitar votos.
+  // Shared votes (Supabase). The key is public on purpose.
   const SB_URL = "https://nbopgwygkxydxdqmmidu.supabase.co";
   const SB_KEY = "sb_publishable_0A1dCDT4OGsXbYgNK5YfKg_GDFNH9kj";
 
   const DAYS = [
-    { date: "2027-05-27", name: "Jueves" },
-    { date: "2027-05-28", name: "Viernes" },
-    { date: "2027-05-29", name: "Sábado" },
-    { date: "2027-05-30", name: "Domingo" },
+    { date: "2027-05-27", name: "Thursday" },
+    { date: "2027-05-28", name: "Friday" },
+    { date: "2027-05-29", name: "Saturday" },
+    { date: "2027-05-30", name: "Sunday" },
   ];
   const CATS = [
-    { id: "planes", title: "Planes", zoned: true },
-    { id: "juegos", title: "Juegos", zoned: false },
-    { id: "restaurantes", title: "Restaurantes", zoned: true },
-    { id: "bares", title: "Bares", zoned: true },
+    { id: "planes", title: "Plans", zoned: true },
+    { id: "juegos", title: "Games", zoned: false },
+    { id: "restaurantes", title: "Restaurants", zoned: true },
+    { id: "bares", title: "Bars", zoned: true },
   ];
 
   // ---------- data ----------
   let data;
   try { data = JSON.parse(localStorage.getItem(STORE)) || null; } catch (e) { data = null; }
   if (!data) data = JSON.parse(JSON.stringify(window.DATA));
-  // Si algo guardado es de una versión anterior, completa lo que falte con los datos publicados.
+  // If the saved data comes from an older version, fill the gaps with the published data.
   Object.keys(window.DATA).forEach((k) => { if (data[k] === undefined || data[k] === null) data[k] = JSON.parse(JSON.stringify(window.DATA[k])); });
   ["housing", "activities", "options", "flights", "transport", "merch"].forEach((k) => { if (!Array.isArray(data[k])) data[k] = []; });
   if (!data.settings) data.settings = {};
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {} };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const gbp = (n) => "£" + (Number(n) || 0).toLocaleString("es-ES", { maximumFractionDigits: 0 });
+  const gbp = (n) => "£" + (Number(n) || 0).toLocaleString("en-GB", { maximumFractionDigits: 0 });
   const uid = () => Math.random().toString(36).slice(2, 9);
   const safeUrl = (u) => (/^(https?:\/\/|assets\/|images\/)/i.test(u || "") ? u : "");
   const zoneName = (id) => { const h = data.housing.find((x) => x.id === id); return h ? h.location : ""; };
 
   // ---------- form schemas ----------
   const SCHEMAS = {
-    housing: { title: "Alojamiento", fields: [
-      ["name", "Nombre"], ["location", "Zona / ubicación"], ["owner", "Lo lleva"], ["priceTotal", "Precio total (£), 0 = por confirmar", "number"],
-      ["beds", "Camas / personas", "number"], ["link", "Enlace"], ["image", "Foto (URL o assets/archivo.jpg)"], ["notes", "Notas", "textarea"] ] },
-    activities: { title: "Plan del horario", fields: [
-      ["day", "Día", "day"], ["time", "Hora", "time"], ["title", "Actividad"], ["place", "Lugar"],
-      ["price", "Precio por persona (£)", "number"], ["link", "Enlace"], ["notes", "Notas", "textarea"] ] },
-    options: { title: "Opción para votar", fields: [
-      ["cat", "Sección", "select:planes,juegos,restaurantes,bares"], ["area", "Zona", "zone"], ["title", "Nombre"],
-      ["price", "Precio (texto, ej. £25 / pers)"], ["notes", "Notas", "textarea"], ["link", "Enlace"] ] },
-    flights: { title: "Vuelo", fields: [
-      ["name", "Quién"], ["direction", "Tipo", "select:Llegada,Salida"], ["day", "Fecha", "date"],
-      ["time", "Hora", "time"], ["flight", "Nº de vuelo"], ["route", "Ruta (ej. MAD → EDI)"] ] },
-    transport: { title: "Transporte", fields: [
-      ["title", "Título"], ["detail", "Detalles", "textarea"], ["price", "Precio por persona (£)", "number"] ] },
-    merch: { title: "Camisetas", fields: [
-      ["title", "Nombre"], ["description", "Descripción", "textarea"], ["price", "Precio (£)", "number"] ] },
-    settings: { title: "Ajustes", fields: [
-      ["bride", "Nombre de la novia"], ["destination", "Destino"], ["groupSize", "Número de personas", "number"],
-      ["note", "Nota de la novia (portada)", "textarea"] ] },
-    voter: { title: "¿Quién eres?", fields: [["name", "Tu nombre (para que se vea quién vota)"]] },
+    housing: { title: "Place to stay", fields: [
+      ["name", "Name"], ["location", "Area / location"], ["owner", "Handled by"], ["priceTotal", "Total price (£), 0 = TBC", "number"],
+      ["beds", "Sleeps", "number"], ["link", "Link"], ["image", "Photo (URL or assets/file.jpg)"], ["notes", "Notes", "textarea"] ] },
+    activities: { title: "Schedule plan", fields: [
+      ["day", "Day", "day"], ["time", "Time", "time"], ["title", "Activity"], ["place", "Place"],
+      ["price", "Price per person (£)", "number"], ["link", "Link"], ["notes", "Notes", "textarea"] ] },
+    options: { title: "Voting option", fields: [
+      ["cat", "Section", "select:planes,juegos,restaurantes,bares"], ["area", "Area", "zone"], ["title", "Name"],
+      ["price", "Price (text, e.g. £25 / person)"], ["notes", "Notes", "textarea"], ["link", "Link"] ] },
+    flights: { title: "Flight", fields: [
+      ["name", "Who"], ["direction", "Type", "select:Arrival,Departure"], ["day", "Date", "date"],
+      ["time", "Time", "time"], ["flight", "Flight no."], ["route", "Route (e.g. MAD → EDI)"] ] },
+    transport: { title: "Transport", fields: [
+      ["title", "Title"], ["detail", "Details", "textarea"], ["price", "Price per person (£)", "number"] ] },
+    merch: { title: "T-shirts", fields: [
+      ["title", "Name"], ["description", "Description", "textarea"], ["price", "Price (£)", "number"] ] },
+    settings: { title: "Settings", fields: [
+      ["bride", "Bride's name"], ["destination", "Destination"], ["groupSize", "Number of people", "number"] ] },
+    voter: { title: "Who are you?", fields: [["name", "Your name (so we can see who voted)"]] },
   };
 
   // ---------- dialog ----------
@@ -65,14 +64,14 @@
 
   function openForm(kind, item, cb, title) {
     const schema = SCHEMAS[kind];
-    document.getElementById("dialog-title").textContent = title || ((item && item.id ? "Editar: " : "Nuevo: ") + schema.title.toLowerCase());
+    document.getElementById("dialog-title").textContent = title || ((item && item.id ? "Edit: " : "New: ") + schema.title.toLowerCase());
     document.getElementById("dialog-fields").innerHTML = schema.fields.map(([key, label, type]) => {
       const v = item ? item[key] ?? "" : "";
       let input;
       if (type === "textarea") input = `<textarea name="${key}">${esc(v)}</textarea>`;
-      else if (type === "day") input = `<select name="${key}">${DAYS.map((d) => `<option value="${d.date}" ${v === d.date ? "selected" : ""}>${d.name} ${d.date.slice(8)} de mayo</option>`).join("")}</select>`;
-      else if (type === "zone") input = `<select name="${key}"><option value="">Cualquier zona</option>${data.housing.map((h) => `<option value="${h.id}" ${v === h.id ? "selected" : ""}>${esc(h.name)}</option>`).join("")}</select>`;
-      else if (type && type.startsWith("select:")) input = `<select name="${key}">${type.slice(7).split(",").map((o) => `<option ${v === o ? "selected" : ""}>${o}</option>`).join("")}</select>`;
+      else if (type === "day") input = `<select name="${key}">${DAYS.map((d) => `<option value="${d.date}" ${v === d.date ? "selected" : ""}>${d.name} ${d.date.slice(8)} May</option>`).join("")}</select>`;
+      else if (type === "zone") input = `<select name="${key}"><option value="">Any area</option>${data.housing.map((h) => `<option value="${h.id}" ${v === h.id ? "selected" : ""}>${esc(h.name)}</option>`).join("")}</select>`;
+      else if (type && type.startsWith("select:")) input = `<select name="${key}">${type.slice(7).split(",").map((o) => `<option value="${o}" ${v === o ? "selected" : ""}>${(CATS.find((c) => c.id === o) || { title: o }).title}</option>`).join("")}</select>`;
       else input = `<input name="${key}" type="${type || "text"}" value="${esc(v)}" ${type === "number" ? 'step="any" min="0"' : ""} ${kind === "voter" ? 'required maxlength="40" autofocus' : ""}>`;
       return `<label>${label}${input}</label>`;
     }).join("");
@@ -102,10 +101,10 @@
   const actions = (kind, it, extra = "") => `
     <div class="card-actions edit-inline">
       ${extra}
-      <button class="btn ghost sm" data-edit="${kind}" data-id="${it.id}">Editar</button>
-      <button class="btn ghost sm" data-del="${kind}" data-id="${it.id}">Borrar</button>
+      <button class="btn ghost sm" data-edit="${kind}" data-id="${it.id}">Edit</button>
+      <button class="btn ghost sm" data-del="${kind}" data-id="${it.id}">Delete</button>
     </div>`;
-  const linkHtml = (u, txt = "Ver enlace →") => safeUrl(u) ? `<a class="link" href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${txt}</a>` : "";
+  const linkHtml = (u, txt = "View link →") => safeUrl(u) ? `<a class="link" href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${txt}</a>` : "";
 
   // ---------- votes ----------
   let votes = [];              // [{option_id, voter}]
@@ -128,7 +127,7 @@
       if (!n) return;
       localStorage.setItem(VOTER_KEY, n); renderVoter(); renderVotes();
       if (then) then();
-    }, "¿Quién eres?");
+    }, "Who are you?");
   }
   async function toggleVote(optionId) {
     const me = voter();
@@ -142,17 +141,17 @@
         ? await fetch(`${SB_URL}/rest/v1/bach_votes?option_id=eq.${encodeURIComponent(optionId)}&voter=eq.${encodeURIComponent(me)}`, { method: "DELETE", headers: sbHeaders })
         : await fetch(`${SB_URL}/rest/v1/bach_votes`, { method: "POST", headers: { ...sbHeaders, Prefer: "return=minimal" }, body: JSON.stringify({ option_id: optionId, voter: me }) });
       if (!r.ok && r.status !== 409) throw new Error(r.status);
-    } catch (e) { alert("No se ha podido guardar el voto. Inténtalo otra vez."); }
+    } catch (e) { alert("Your vote could not be saved. Please try again."); }
     loadVotes();
   }
 
   function renderVoter() {
     const me = voter();
-    document.getElementById("voter-name").textContent = me ? `Votas como ${me}` : "Aún no has dicho quién eres";
-    document.getElementById("change-voter").textContent = me ? "Cambiar nombre" : "Decir mi nombre";
+    document.getElementById("voter-name").textContent = me ? `Voting as ${me}` : "Tell us who you are to vote";
+    document.getElementById("change-voter").textContent = me ? "Change name" : "Add my name";
   }
   function renderZoneFilter() {
-    const zones = [{ id: "all", label: "Todas las zonas" }, ...data.housing.map((h) => ({ id: h.id, label: h.location.split(",")[0] }))];
+    const zones = [{ id: "all", label: "All areas" }, ...data.housing.map((h) => ({ id: h.id, label: h.location.split(",")[0] }))];
     document.getElementById("zone-filter").innerHTML = zones.map((z) => `<button data-zone="${z.id}" class="${zone === z.id ? "on" : ""}">${esc(z.label)}</button>`).join("");
   }
 
@@ -168,9 +167,9 @@
       document.getElementById("vote-" + cat.id).innerHTML = `
         <div class="vote-head">
           <h3 class="serif-title sm">${cat.title}</h3>
-          <span>${totalVoters} ${totalVoters === 1 ? "persona ha votado" : "personas han votado"}</span>
+          <span>${totalVoters} ${totalVoters === 1 ? "person has voted" : "people have voted"}</span>
         </div>
-        <div class="edit-bar"><button class="btn sm" data-add-opt="${cat.id}">+ Añadir opción</button></div>
+        <div class="edit-bar"><button class="btn sm" data-add-opt="${cat.id}">+ Add option</button></div>
         <div class="vote-grid">
           ${items.map(({ o, n }, idx) => {
             const names = votes.filter((v) => v.option_id === o.id).map((v) => v.voter);
@@ -180,15 +179,15 @@
               <div class="opt-top"><span class="opt-title">${esc(o.title)}</span>${o.price ? `<span class="opt-price">${esc(o.price)}</span>` : ""}</div>
               ${o.area ? `<span class="opt-zone">${esc(zoneName(o.area))}</span>` : ""}
               ${o.notes ? `<div class="opt-notes">${esc(o.notes)}</div>` : ""}
-              ${linkHtml(o.link, "Más info →")}
+              ${linkHtml(o.link, "More info →")}
               <div class="bar"><i style="width:${(n / max) * 100}%"></i></div>
               <div class="opt-foot">
-                <span class="voters">${n ? `${n} ${n === 1 ? "voto" : "votos"}: ${esc(names.join(", "))}` : "Sin votos todavía"}</span>
-                <button class="heart ${mine ? "on" : ""}" data-vote="${o.id}">${mine ? "♥ Votado" : "♡ Votar"}</button>
+                <span class="voters">${n ? `${n} ${n === 1 ? "vote" : "votes"}: ${esc(names.join(", "))}` : "No votes yet"}</span>
+                <button class="heart ${mine ? "on" : ""}" data-vote="${o.id}">${mine ? "♥ Voted" : "♡ Vote"}</button>
               </div>
-              ${actions("options", o, cat.id !== "juegos" ? `<button class="btn sm" data-tocal="${o.id}">→ Horario</button>` : "")}
+              ${actions("options", o, cat.id !== "juegos" ? `<button class="btn sm" data-tocal="${o.id}">→ Schedule</button>` : "")}
             </div>`;
-          }).join("") || `<p class="day-empty">No hay opciones en esta zona.</p>`}
+          }).join("") || `<p class="day-empty">No options in this area.</p>`}
         </div>
         ${cat.id === "juegos" ? data.merch.map((m) => `
           <div class="merch-card">
@@ -198,7 +197,7 @@
           </div>`).join("") : ""}`;
     });
     renderSummaries();
-    document.getElementById("vote-status").textContent = votesOk ? "" : "No se pueden cargar los votos ahora mismo. Reintentando…";
+    document.getElementById("vote-status").textContent = votesOk ? "" : "Votes can't be loaded right now. Retrying…";
   }
 
   // ---------- sections ----------
@@ -210,30 +209,30 @@
     const n = Number(data.settings.groupSize) || 1;
     const chosen = data.housing.find((h) => h.chosen);
     document.getElementById("housing-chosen").innerHTML = chosen
-      ? `<p class="status-line">Elegido: ${esc(chosen.name)}</p>`
-      : `<p class="status-line">Aún sin decidir: ${data.housing.length} opciones en standby</p>`;
+      ? `<p class="status-line">Chosen: ${esc(chosen.name)}</p>`
+      : `<p class="status-line">Not decided yet: ${data.housing.length} options on standby</p>`;
     document.getElementById("housing-list").innerHTML = data.housing.map((h, i) => {
       const ideas = data.options.filter((o) => o.area === h.id).length;
       return `
       <article class="card ${h.chosen ? "chosen" : ""}">
-        ${h.chosen ? '<span class="badge">Elegido</span>' : ""}
-        ${safeUrl(h.image) ? `<img class="card-img" src="${esc(safeUrl(h.image))}" alt="${esc(h.name)}">` : `<div class="card-img placeholder">Opción ${i + 1}</div>`}
+        ${h.chosen ? '<span class="badge">Chosen</span>' : ""}
+        ${safeUrl(h.image) ? `<img class="card-img" src="${esc(safeUrl(h.image))}" alt="${esc(h.name)}">` : `<div class="card-img placeholder">Option ${i + 1}</div>`}
         <div class="card-body">
-          <span class="meta">${esc(h.location)}${h.beds ? ", " + esc(h.beds) + " personas" : ""}</span>
+          <span class="meta">${esc(h.location)}${h.beds ? ", sleeps " + esc(h.beds) : ""}</span>
           <h3>${esc(h.name)}</h3>
-          ${h.owner ? `<span class="owner">Lo lleva: <strong>${esc(h.owner)}</strong></span>` : ""}
+          ${h.owner ? `<span class="owner">Handled by: <strong>${esc(h.owner)}</strong></span>` : ""}
           ${Number(h.priceTotal)
-            ? `<div class="price">${gbp(h.priceTotal)} <small>total, ${gbp(h.priceTotal / n)} por persona</small></div>`
-            : `<div class="price">Precio <small>por confirmar</small></div>`}
+            ? `<div class="price">${gbp(h.priceTotal)} <small>total, ${gbp(h.priceTotal / n)} per person</small></div>`
+            : `<div class="price">Price <small>TBC</small></div>`}
           <p>${esc(h.notes)}</p>
           <div class="card-links">
             ${linkHtml(h.link)}
-            ${ideas ? `<a class="link" href="#activities" data-zone-link="${h.id}">${ideas} planes, restaurantes y bares por la zona →</a>` : ""}
+            ${ideas ? `<a class="link" href="#activities" data-zone-link="${h.id}">${ideas} plans, restaurants and bars nearby →</a>` : ""}
           </div>
-          ${actions("housing", h, `<button class="btn sm" data-choose="housing" data-id="${h.id}">${h.chosen ? "Quitar elección" : "Elegir esta"}</button>`)}
+          ${actions("housing", h, `<button class="btn sm" data-choose="housing" data-id="${h.id}">${h.chosen ? "Undo choice" : "Choose this one"}</button>`)}
         </div>
       </article>`;
-    }).join("") || `<p>Todavía no hay opciones.</p>`;
+    }).join("") || `<p>No options yet.</p>`;
   }
 
   function renderCalendar() {
@@ -242,21 +241,21 @@
       const dayTotal = items.filter((a) => a.chosen).reduce((s, a) => s + (Number(a.price) || 0), 0);
       return `
       <div class="day">
-        <div class="day-head"><span class="day-num">${d.date.slice(8)}</span><span class="day-name">${d.name}<br>mayo</span></div>
+        <div class="day-head"><span class="day-num">${d.date.slice(8)}</span><span class="day-name">${d.name}<br>May</span></div>
         <div class="day-body">
           ${items.map((a) => `
             <div class="act ${a.chosen ? "chosen" : ""}">
-              <div class="act-time">${a.chosen ? "★ " : ""}${esc(a.time) || "Hora por decidir"}</div>
+              ${a.chosen || a.time ? `<div class="act-time">${a.chosen ? "★ " : ""}${esc(a.time)}</div>` : ""}
               <div class="act-title">${esc(a.title)}</div>
               ${a.place ? `<div class="act-place">${esc(a.place)}</div>` : ""}
               ${a.notes ? `<div class="act-notes">${esc(a.notes)}</div>` : ""}
-              <div class="act-price">${Number(a.price) ? gbp(a.price) + " por persona" : "Gratis"}</div>
+              ${Number(a.price) ? `<div class="act-price">${gbp(a.price)} per person</div>` : ""}
               ${linkHtml(a.link)}
-              ${actions("activities", a, `<button class="btn sm" data-choose="activities" data-id="${a.id}">${a.chosen ? "Quitar ★" : "Confirmar ★"}</button>`)}
-            </div>`).join("") || `<div class="day-empty">Sin planes todavía</div>`}
-          <div class="edit-bar"><button class="btn ghost sm" data-add-day="${d.date}">+ Añadir a este día</button></div>
+              ${actions("activities", a, `<button class="btn sm" data-choose="activities" data-id="${a.id}">${a.chosen ? "Undo ★" : "Confirm ★"}</button>`)}
+            </div>`).join("") || `<div class="day-empty">TBC</div>`}
+          <div class="edit-bar"><button class="btn ghost sm" data-add-day="${d.date}">+ Add to this day</button></div>
         </div>
-        ${dayTotal ? `<div class="day-total">Confirmado: ${gbp(dayTotal)} por persona</div>` : ""}
+        ${dayTotal ? `<div class="day-total">Confirmed: ${gbp(dayTotal)} per person</div>` : ""}
       </div>`;
     }).join("");
   }
@@ -265,20 +264,20 @@
     const rows = [...data.flights].sort((a, b) => ((a.day || "") + (a.time || "")).localeCompare((b.day || "") + (b.time || "")));
     document.getElementById("flights").innerHTML = rows.length ? `
       <div class="table-wrap"><table>
-        <thead><tr><th>Quién</th><th>Tipo</th><th>Fecha</th><th>Hora</th><th>Vuelo</th><th>Ruta</th><th></th></tr></thead>
+        <thead><tr><th>Who</th><th>Type</th><th>Date</th><th>Time</th><th>Flight</th><th>Route</th><th></th></tr></thead>
         <tbody>${rows.map((f) => `
           <tr>
             <td><strong>${esc(f.name)}</strong></td>
-            <td><span class="tag ${f.direction === "Salida" ? "out" : ""}">${esc(f.direction)}</span></td>
+            <td><span class="tag ${f.direction === "Departure" ? "out" : ""}">${esc(f.direction)}</span></td>
             <td>${esc(f.day)}</td><td>${esc(f.time)}</td><td>${esc(f.flight)}</td><td>${esc(f.route)}</td>
             <td>${actions("flights", f)}</td>
           </tr>`).join("")}</tbody>
-      </table></div>` : `<p>Aún no hay vuelos apuntados.</p>`;
+      </table></div>` : `<p>No flights added yet.</p>`;
     document.getElementById("transport").innerHTML = data.transport.map((t) => `
       <article class="card"><div class="card-body">
         <h3>${esc(t.title)}</h3>
         <p>${esc(t.detail)}</p>
-        ${Number(t.price) ? `<div class="price">${gbp(t.price)} <small>por persona</small></div>` : ""}
+        ${Number(t.price) ? `<div class="price">${gbp(t.price)} <small>per person</small></div>` : ""}
         ${actions("transport", t)}
       </div></article>`).join("");
   }
@@ -307,7 +306,7 @@
     else if (d.edit) editItem(d.edit, d.id);
     else if (d.del) {
       const it = data[d.del].find((x) => x.id === d.id);
-      if (confirm(`¿Borrar "${it.title || it.name}"?`)) { data[d.del] = data[d.del].filter((x) => x.id !== d.id); commit(); }
+      if (confirm(`Delete "${it.title || it.name}"?`)) { data[d.del] = data[d.del].filter((x) => x.id !== d.id); commit(); }
     } else if (d.choose) {
       const it = data[d.choose].find((x) => x.id === d.id);
       if (d.choose === "housing") data.housing.forEach((h) => { if (h !== it) h.chosen = false; });
@@ -318,18 +317,18 @@
   document.getElementById("change-voter").addEventListener("click", () => askVoter());
   document.getElementById("toggle-edit").addEventListener("click", (e) => {
     const on = document.body.classList.toggle("editing");
-    e.target.textContent = on ? "✓ Terminar de editar" : "✎ Editar";
+    e.target.textContent = on ? "✓ Done editing" : "✎ Edit";
   });
   document.getElementById("edit-settings").addEventListener("click", () =>
     openForm("settings", data.settings, (vals) => { normalize("settings", vals); Object.assign(data.settings, vals); commit(); }));
   document.getElementById("reset").addEventListener("click", () => {
-    if (!confirm("¿Descartar los cambios de este navegador y volver al data.js publicado?")) return;
+    if (!confirm("Discard the changes in this browser and go back to the published data.js?")) return;
     localStorage.removeItem(STORE);
     data = JSON.parse(JSON.stringify(window.DATA));
     render();
   });
   document.getElementById("export").addEventListener("click", () => {
-    const content = "// Datos de la web. Generado desde el botón «Descargar data.js».\nwindow.DATA = " + JSON.stringify(data, null, 2) + ";\n";
+    const content = "// Site data. Generated with the “Download data.js” button.\nwindow.DATA = " + JSON.stringify(data, null, 2) + ";\n";
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([content], { type: "text/javascript" }));
     a.download = "data.js";
@@ -351,27 +350,26 @@
   function renderSummaries() {
     const el = document.getElementById("summaries");
     if (!el) return;
-    const confirmed = data.activities.filter((a) => a.chosen).length;
     const chosenHouse = data.housing.find((h) => h.chosen);
     const voterCount = new Set(votes.map((v) => v.voter)).size;
     const counts = {};
     votes.forEach((v) => { counts[v.option_id] = (counts[v.option_id] || 0) + 1; });
     const topId = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
     const top = topId && data.options.find((o) => o.id === topId);
-    const arrivals = data.flights.filter((f) => f.direction === "Llegada").length;
+    const arrivals = data.flights.filter((f) => f.direction === "Arrival").length;
     const castle = "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg/1280px-View_of_Aldourie_Castle_-_geograph.org.uk_-_6790495.jpg";
     const pics = { housing: castle, activities: "assets/masquerade.jpg", travel: "assets/green-dress.jpg" };
     const tiles = [
-      ["housing", "Housing", chosenHouse ? `Elegido: ${chosenHouse.name}.` : `${data.housing.length} opciones en standby: ${data.housing.map((h) => h.name.split(":")[0]).join(", ")}.`],
-      ["activities", "Activities & games", `${data.options.length} opciones para votar entre planes, juegos, restaurantes y bares. ${voterCount ? `${voterCount} ${voterCount === 1 ? "persona ha" : "personas han"} votado${top ? `; va ganando ${top.title}` : ""}.` : "Aún nadie ha votado."}`],
-      ["travel", "Travel", `${data.flights.length} vuelos apuntados (${arrivals} llegadas). Transporte: ${data.transport.map((t) => t.title).join(", ")}.`],
+      ["housing", "Housing", chosenHouse ? `Chosen: ${chosenHouse.name}.` : `${data.housing.length} options on standby: ${data.housing.map((h) => h.name.split(":")[0]).join(", ")}.`],
+      ["activities", "Activities & games", `${data.options.length} options to vote on: plans, games, restaurants and bars. ${voterCount ? `${voterCount} ${voterCount === 1 ? "person has" : "people have"} voted${top ? `; ${top.title} is in the lead` : ""}.` : "No votes yet."}`],
+      ["travel", "Travel", `${data.flights.length} ${data.flights.length === 1 ? "flight" : "flights"} added (${arrivals} ${arrivals === 1 ? "arrival" : "arrivals"}). Transport: ${data.transport.map((t) => t.title).join(", ")}.`],
     ];
     el.innerHTML = tiles.map(([id, title, text], i) => `
       <a class="summary-card" href="#${id}">
         <figure class="polaroid ${i % 2 ? "tilt-r" : "tilt-l"}"><img src="${pics[id]}" alt=""></figure>
         <h3>${esc(title)}</h3>
         <p>${esc(text)}</p>
-        <span class="btn light sm">Ver más</span>
+        <span class="btn light sm">See more</span>
       </a>`).join("");
   }
 
