@@ -37,17 +37,14 @@ a { color: inherit; }
 .credit { font-size: .74rem; opacity: .6; margin-top: 1.4rem; }
 .tiny { font-size: .76rem; max-width: 60ch; margin: .8rem auto 0; color: var(--red-soft); }
 
-/* ---------- HERO (split photos + big script) ---------- */
+/* ---------- HERO (one photo + big script) ---------- */
 .hero { position: relative; overflow: hidden; background: #888; }
-.hero-photos { display: grid; grid-template-columns: 1fr 1fr; height: min(82vh, 720px); }
-.hero-photos img { width: 100%; height: 100%; object-fit: cover; }
-.hp1 { object-position: center 30%; }
-.hp2 { object-position: center 25%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 40%, rgba(0,0,0,.28) 100%); pointer-events: none; }
+.hero-photo { display: block; width: 100%; height: min(82vh, 720px); object-fit: cover; object-position: center 30%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.03) 50%, rgba(0,0,0,.5) 100%); pointer-events: none; }
 .hero-script {
-  position: absolute; left: 0; right: 0; bottom: -.12em; z-index: 2; margin: 0; text-align: center;
+  position: absolute; left: 0; right: 0; bottom: -0.273em; z-index: 2; margin: 0; text-align: center;
   font-family: var(--script); font-weight: 400; color: var(--cream);
-  font-size: clamp(4.5rem, 16vw, 14rem); line-height: 1; text-shadow: 0 4px 30px rgba(0,0,0,.25);
+  font-size: min(16vw, 14rem); line-height: 1; white-space: nowrap; text-shadow: 0 4px 30px rgba(0,0,0,.25);
 }
 
 /* ---------- POLAROIDS (never crop) ---------- */
@@ -199,10 +196,9 @@ dialog::backdrop { background: rgba(60, 10, 15, .5); }
   .housing-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
 }
 @media (max-width: 680px) {
-  .hero-photos { height: 62vh; }
+  .hero-photo { height: 62vh; }
   .summary-grid { grid-template-columns: 1fr; max-width: 360px; }
   .calendar { grid-template-columns: 1fr; }
   .countdown { gap: .9rem; }
   .countdown small { letter-spacing: .1em; font-size: .58rem; }
-  .hero-script { bottom: 1.4rem; }
 }
